@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/layout/coming-soon";
+import { StatisticsView } from "@/features/statistics/statistics-view";
 
 export const metadata: Metadata = { title: "Statistika" };
 
 export default function Page() {
-  return <ComingSoon title="Statistika" description="O'qish faolligingiz va natijalaringiz." />;
+  return <StatisticsView />;
 }

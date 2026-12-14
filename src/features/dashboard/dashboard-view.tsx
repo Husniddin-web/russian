@@ -90,9 +90,9 @@ function DashboardSkeleton() {
 }
 
 const RECOMMENDED = [
-  { href: "/practice", title: "Kartochkalar", text: "Bugungi so'zlarni takrorlang", icon: Languages },
-  { href: "/practice", title: "Rod o'yini", text: "он, она yoki оно?", icon: Dumbbell },
-  { href: "/exceptions", title: "Istisnolar", text: "Yodlanmaganlarni ko'rib chiqing", icon: BookOpen },
+  { href: "/vocabulary/review", title: "Kartochkalar", text: "Bugungi so'zlarni takrorlang", icon: Languages },
+  { href: "/practice/gender", title: "Rod o'yini", text: "он, она yoki оно?", icon: Dumbbell },
+  { href: "/exceptions/memorize", title: "Istisnolar", text: "Yodlanmaganlarni ko'rib chiqing", icon: BookOpen },
 ];
 
 export function DashboardView() {
@@ -150,7 +150,7 @@ export function DashboardView() {
               </p>
             </div>
             <Link
-              href={nextLesson ? `/lessons/${nextLesson.slug}` : "/vocabulary"}
+              href={stats.wordsToReview > 0 ? "/vocabulary/review" : nextLesson ? `/lessons/${nextLesson.slug}` : "/lessons"}
               className={cn(buttonVariants({ size: "lg" }), "self-start md:self-center")}
             >
               O&apos;rganishni davom ettirish

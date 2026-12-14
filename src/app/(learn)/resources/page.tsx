@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/layout/coming-soon";
+import { ResourcesView } from "@/features/resources/resources-view";
 
 export const metadata: Metadata = { title: "Manbalar" };
 
 export default function Page() {
-  return <ComingSoon title="Manbalar" description="Foydali saytlar, videolar, lug'atlar va kitoblar." />;
+  return <ResourcesView />;
 }
