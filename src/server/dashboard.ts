@@ -1,6 +1,7 @@
 import "server-only";
+import { Types } from "mongoose";
 import { connectDB } from "@/lib/db";
-import { Activity, GrammarException, GrammarTopic, Lesson, Word, WordProgress } from "@/models";
+import { Activity, GrammarException, GrammarTopic, Lesson, UserProgress, Word, WordProgress } from "@/models";
 import type { DashboardData } from "@/types/api";
 
 export const TIMEZONE = "Asia/Tashkent";
@@ -22,8 +23,10 @@ export function calculateStreak(activeDays: Set<string>, now = new Date()) {
   return streak;
 }
 
-export async function getDashboardData(): Promise<DashboardData> {
+export async function getDashboardData(userId: string): Promise<DashboardData> {
   await connectDB();
+  const user = new Types.ObjectId(userId);
+  const completedLessonIds = await UserProgress.distinct("ref", { user, kind: "lesson" });
   const now = new Date();
   const todayKey = dayKey(now);
 
@@ -42,16 +45,17 @@ export async function getDashboardData(): Promise<DashboardData> {
     nextLesson,
   ] = await Promise.all([
     Word.countDocuments(),
-    WordProgress.countDocuments({ status: "learned" }),
-    WordProgress.countDocuments({ $or: [{ dueAt: { $lte: now } }, { inReviewList: true }] }),
+    WordProgress.countDocuments({ user, status: "learned" }),
+    WordProgress.countDocuments({ user, $or: [{ dueAt: { $lte: now } }, { inReviewList: true }] }),
     Lesson.countDocuments(),
-    Lesson.countDocuments({ completedAt: { $ne: null } }),
+    Lesson.countDocuments({ _id: { $in: completedLessonIds } }),
     GrammarTopic.countDocuments(),
-    GrammarTopic.countDocuments({ status: { $ne: "new" } }),
+    UserProgress.countDocuments({ user, kind: "grammar", status: { $in: ["learning", "learned"] } }),
     GrammarException.countDocuments(),
-    GrammarException.countDocuments({ status: "memorized" }),
-    Activity.find().sort({ createdAt: -1 }).limit(6).lean(),
+    UserProgress.countDocuments({ user, kind: "exception", status: "memorized" }),
+    Activity.find({ user }).sort({ createdAt: -1 }).limit(6).lean(),
     Activity.aggregate<{ _id: string; reviews: number }>([
+      { $match: { user } },
       {
         $group: {
           _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt", timezone: TIMEZONE } },
@@ -61,7 +65,7 @@ export async function getDashboardData(): Promise<DashboardData> {
       { $sort: { _id: -1 } },
       { $limit: 400 },
     ]),
-    Lesson.findOne({ completedAt: null }).sort({ level: 1, order: 1 }).select("title slug level").lean(),
+    Lesson.findOne({ _id: { $nin: completedLessonIds } }).sort({ level: 1, order: 1 }).select("title slug level").lean(),
   ]);
 
   const activeDays = new Set(days.map((d) => d._id));

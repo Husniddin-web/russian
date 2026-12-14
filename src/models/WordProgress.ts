@@ -2,10 +2,11 @@ import { Schema, model, models, type InferSchemaType, type Model } from "mongoos
 import { LEARNING_STATUSES } from "@/lib/constants";
 import { baseOptions } from "./_shared";
 
-/** Takrorlash jadvali (SM-2 asosida) — har bir so'z uchun bitta yozuv. */
+/** Takrorlash jadvali (SM-2 asosida) — har bir foydalanuvchi va so'z uchun bitta yozuv. */
 const wordProgressSchema = new Schema(
   {
-    word: { type: Schema.Types.ObjectId, ref: "Word", required: true, unique: true },
+    user: { type: Schema.Types.ObjectId, ref: "User", required: true },
+    word: { type: Schema.Types.ObjectId, ref: "Word", required: true },
     status: { type: String, enum: LEARNING_STATUSES, default: "learning" },
     inReviewList: { type: Boolean, default: false },
     easeFactor: { type: Number, default: 2.5 },
@@ -18,7 +19,9 @@ const wordProgressSchema = new Schema(
   },
   baseOptions,
 );
-wordProgressSchema.index({ dueAt: 1 });
+wordProgressSchema.index({ user: 1, word: 1 }, { unique: true });
+wordProgressSchema.index({ user: 1, dueAt: 1 });
+wordProgressSchema.index({ word: 1 });
 
 export type WordProgressDoc = InferSchemaType<typeof wordProgressSchema>;
 export const WordProgress: Model<WordProgressDoc> =

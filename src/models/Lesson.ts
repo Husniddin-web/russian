@@ -17,7 +17,6 @@ const lessonSchema = new Schema(
     exercises: [{ type: Schema.Types.ObjectId, ref: "Exercise" }],
     exceptions: [{ type: Schema.Types.ObjectId, ref: "GrammarException" }],
     links: { type: [linkSchema], default: [] },
-    completedAt: { type: Date, default: null },
   },
   baseOptions,
 );

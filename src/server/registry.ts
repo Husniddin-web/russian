@@ -43,7 +43,6 @@ export const REGISTRY: Record<ContentKey, ResourceConfig> = {
       { param: "partOfSpeech", field: "partOfSpeech" },
       { param: "level", field: "level" },
       { param: "grammarTopic", field: "grammarTopic", kind: "ref" },
-      { param: "favorite", field: "favorite", kind: "boolean" },
     ],
     sorts: {
       az: { russian: 1 },
@@ -69,7 +68,6 @@ export const REGISTRY: Record<ContentKey, ResourceConfig> = {
     filters: [
       { param: "category", field: "category", kind: "ref" },
       { param: "difficulty", field: "difficulty" },
-      { param: "status", field: "status" },
     ],
     sorts: { order: { order: 1, createdAt: 1 }, az: { titleUz: 1 }, newest: { createdAt: -1 } },
     defaultSort: "order",
@@ -77,7 +75,7 @@ export const REGISTRY: Record<ContentKey, ResourceConfig> = {
     detailPopulate: [
       cat,
       { path: "relatedWords", select: "russian uzbek transcription gender" },
-      { path: "relatedExceptions", select: "title difficulty status" },
+      { path: "relatedExceptions", select: "title difficulty" },
       { path: "relatedLessons", select: "title slug level" },
     ],
     duplicateFilter: by("slug"),
@@ -98,7 +96,6 @@ export const REGISTRY: Record<ContentKey, ResourceConfig> = {
     filters: [
       { param: "category", field: "category", kind: "ref" },
       { param: "difficulty", field: "difficulty" },
-      { param: "status", field: "status" },
       { param: "grammarTopic", field: "grammarTopic", kind: "ref" },
     ],
     sorts: { az: { title: 1 }, newest: { createdAt: -1 } },
@@ -107,7 +104,7 @@ export const REGISTRY: Record<ContentKey, ResourceConfig> = {
     detailPopulate: [
       cat,
       { path: "grammarTopic", select: "titleUz titleRu slug" },
-      { path: "relatedExceptions", select: "title difficulty status" },
+      { path: "relatedExceptions", select: "title difficulty" },
     ],
     duplicateFilter: by("title"),
     labelField: "title",
@@ -129,7 +126,7 @@ export const REGISTRY: Record<ContentKey, ResourceConfig> = {
       { path: "grammarTopics", select: "titleUz titleRu slug shortExplanation" },
       { path: "words", select: "russian uzbek transcription gender exampleRu exampleUz" },
       { path: "exercises" },
-      { path: "exceptions", select: "title difficulty status" },
+      { path: "exceptions", select: "title difficulty" },
     ],
     duplicateFilter: by("slug"),
     labelField: "title",

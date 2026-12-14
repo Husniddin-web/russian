@@ -10,6 +10,7 @@ import {
   Library,
   Languages,
   ListChecks,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 
@@ -28,6 +29,7 @@ export const learnerNav: NavItem[] = [
 
 export const adminNav: NavItem[] = [
   { href: "/admin", label: "Umumiy ko'rinish", icon: LayoutDashboard },
+  { href: "/admin/users", label: "Foydalanuvchilar", icon: Users },
   { href: "/admin/vocabulary", label: "Lug'at", icon: Languages },
   { href: "/admin/grammar", label: "Grammatika", icon: BookOpen },
   { href: "/admin/exceptions", label: "Istisnolar", icon: FileWarning },

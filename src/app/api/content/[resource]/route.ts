@@ -1,5 +1,6 @@
 import { ApiError, handler, ok } from "@/lib/api";
-import { requireAdmin } from "@/lib/auth";
+import { isAdmin, requireAdmin } from "@/lib/auth";
+import { getLearner } from "@/lib/learner";
 import { createResource, listResource } from "@/server/crud";
 import { getConfig } from "@/server/registry";
 
@@ -11,8 +12,17 @@ async function config(ctx: Ctx) {
   return c;
 }
 
+/** Kontentni o'quvchi (o'z holati bilan) yoki admin o'qiy oladi. */
+async function reader() {
+  const learner = await getLearner();
+  if (learner) return learner.id;
+  if (await isAdmin()) return null;
+  throw new ApiError(401, "Avval tizimga kiring");
+}
+
 export const GET = handler(async (request: Request, ctx: Ctx) => {
-  return ok(await listResource(await config(ctx), new URL(request.url).searchParams));
+  const userId = await reader();
+  return ok(await listResource(await config(ctx), new URL(request.url).searchParams, userId));
 });
 
 export const POST = handler(async (request: Request, ctx: Ctx) => {

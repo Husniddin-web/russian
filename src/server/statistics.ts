@@ -1,6 +1,7 @@
 import "server-only";
+import { Types } from "mongoose";
 import { connectDB } from "@/lib/db";
-import { Activity, GrammarException, GrammarTopic, Lesson, Word, WordProgress } from "@/models";
+import { Activity, GrammarException, GrammarTopic, Lesson, UserProgress, Word, WordProgress } from "@/models";
 import type { StatisticsData } from "@/types/api";
 import { TIMEZONE, calculateStreak } from "./dashboard";
 
@@ -13,8 +14,9 @@ function lastDays(n: number, now = new Date()) {
   });
 }
 
-export async function getStatistics(): Promise<StatisticsData> {
+export async function getStatistics(userId: string): Promise<StatisticsData> {
   await connectDB();
+  const user = new Types.ObjectId(userId);
   const now = new Date();
   const yearAgo = new Date(now.getTime() - 366 * 86_400_000);
 
@@ -34,17 +36,17 @@ export async function getStatistics(): Promise<StatisticsData> {
     allDays,
   ] = await Promise.all([
     Word.countDocuments(),
-    WordProgress.countDocuments({ status: "learned" }),
-    WordProgress.countDocuments({ status: "learning" }),
-    WordProgress.countDocuments({ $or: [{ dueAt: { $lte: now } }, { inReviewList: true }] }),
-    Lesson.countDocuments({ completedAt: { $ne: null } }),
+    WordProgress.countDocuments({ user, status: "learned" }),
+    WordProgress.countDocuments({ user, status: "learning" }),
+    WordProgress.countDocuments({ user, $or: [{ dueAt: { $lte: now } }, { inReviewList: true }] }),
+    UserProgress.countDocuments({ user, kind: "lesson" }),
     Lesson.countDocuments(),
-    GrammarTopic.countDocuments({ status: "learned" }),
+    UserProgress.countDocuments({ user, kind: "grammar", status: "learned" }),
     GrammarTopic.countDocuments(),
-    GrammarException.countDocuments({ status: "memorized" }),
+    UserProgress.countDocuments({ user, kind: "exception", status: "memorized" }),
     GrammarException.countDocuments(),
     Activity.aggregate<{ _id: string; count: number; correct: number; total: number }>([
-      { $match: { createdAt: { $gte: yearAgo } } },
+      { $match: { user, createdAt: { $gte: yearAgo } } },
       {
         $group: {
           _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt", timezone: TIMEZONE } },
@@ -55,10 +57,11 @@ export async function getStatistics(): Promise<StatisticsData> {
       },
     ]),
     Activity.aggregate<{ _id: string; correct: number; total: number; sessions: number }>([
-      { $match: { type: "game_session" } },
+      { $match: { user, type: "game_session" } },
       { $group: { _id: "$mode", correct: { $sum: "$correct" }, total: { $sum: "$total" }, sessions: { $sum: 1 } } },
     ]),
     Activity.aggregate<{ _id: string }>([
+      { $match: { user } },
       { $group: { _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt", timezone: TIMEZONE } } } },
     ]),
   ]);

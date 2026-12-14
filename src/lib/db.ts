@@ -14,6 +14,8 @@ export async function connectDB() {
   cache.promise ??= mongoose.connect(env.mongodbUri, { bufferCommands: false });
   try {
     cache.conn = await cache.promise;
+    // Eski (bitta foydalanuvchili) indekslarni yangilash: word_1 unique o'rniga user+word.
+    await Promise.all(["WordProgress", "Activity"].map((name) => cache.conn!.models[name]?.syncIndexes().catch(() => null)));
   } catch (error) {
     cache.promise = null;
     throw error;

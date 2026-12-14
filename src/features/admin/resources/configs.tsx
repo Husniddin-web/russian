@@ -1,12 +1,10 @@
 import { Badge } from "@/components/ui/badge";
 import {
   DIFFICULTY_LABELS,
-  EXCEPTION_STATUS_LABELS,
   GENDER_LABELS,
   LEVEL_LABELS,
   PART_OF_SPEECH_LABELS,
   type Difficulty,
-  type ExceptionStatus,
   type Gender,
 } from "@/lib/constants";
 import {
@@ -83,7 +81,7 @@ export const ADMIN_RESOURCES: Record<ContentKey, AdminResourceConfig> = {
     description: "Grammatika mavzulari, qoidalar, misollar va jadvallar.",
     importType: "grammar",
     slugFrom: "titleUz",
-    defaults: { difficulty: "easy", status: "new", order: 0, category: null, rules: [], examples: [], tables: [], links: [], relatedWords: [], relatedExceptions: [], relatedLessons: [] },
+    defaults: { difficulty: "easy", order: 0, category: null, rules: [], examples: [], tables: [], links: [], relatedWords: [], relatedExceptions: [], relatedLessons: [] },
     sections: [
       {
         fields: [
@@ -129,7 +127,7 @@ export const ADMIN_RESOURCES: Record<ContentKey, AdminResourceConfig> = {
     singular: "istisno",
     description: "Grammatik istisnolar va ularni yodlash maslahatlari.",
     importType: "exceptions",
-    defaults: { difficulty: "medium", status: "not_memorized", category: null, grammarTopic: null, examples: [], relatedExceptions: [] },
+    defaults: { difficulty: "medium", category: null, grammarTopic: null, examples: [], relatedExceptions: [] },
     sections: [
       {
         fields: [
@@ -147,7 +145,6 @@ export const ADMIN_RESOURCES: Record<ContentKey, AdminResourceConfig> = {
     columns: [
       { label: "Sarlavha", render: (i) => <span className="font-medium text-heading">{String(i.title)}</span> },
       { label: "Kategoriya", render: (i) => muted(name(i.category)), className: "hidden md:table-cell" },
-      { label: "Holat", render: (i) => <Badge>{EXCEPTION_STATUS_LABELS[i.status as ExceptionStatus]}</Badge>, className: "hidden sm:table-cell" },
     ],
     filters: [{ param: "category", label: "Kategoriya", source: categoryRef("exception") }, difficultyFilter],
   },
@@ -187,7 +184,6 @@ export const ADMIN_RESOURCES: Record<ContentKey, AdminResourceConfig> = {
       { label: "Daraja", render: (i) => <Badge variant="primary">{String(i.level)}</Badge>, className: "w-20" },
       { label: "Tartib", render: (i) => String(i.order), className: "hidden sm:table-cell w-20" },
       { label: "Nomi", render: (i) => <span className="font-medium text-heading">{String(i.title)}</span> },
-      { label: "Holat", render: (i) => (i.completedAt ? <Badge variant="primary">Tugatilgan</Badge> : muted("")), className: "hidden md:table-cell" },
     ],
     filters: [{ param: "level", label: "Daraja", options: levelOptions }],
   },

@@ -18,7 +18,6 @@ const wordSchema = new Schema(
     difficulty: { type: String, enum: DIFFICULTIES, default: "easy" },
     notes: { type: String, default: "" },
     grammarTopic: { type: Schema.Types.ObjectId, ref: "GrammarTopic" },
-    favorite: { type: Boolean, default: false },
   },
   baseOptions,
 );

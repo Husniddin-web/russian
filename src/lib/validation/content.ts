@@ -2,10 +2,8 @@ import { z } from "./zod-uz";
 import {
   CATEGORY_TYPES,
   DIFFICULTIES,
-  EXCEPTION_STATUSES,
   EXERCISE_TYPES,
   GENDERS,
-  LEARNING_STATUSES,
   LEVELS,
   PARTS_OF_SPEECH,
   RESOURCE_TYPES,
@@ -74,7 +72,6 @@ export const grammarInput = z.object({
   relatedLessons: refs,
   links: z.array(linkInput).default([]),
   difficulty: z.enum(DIFFICULTIES).default("easy"),
-  status: z.enum(LEARNING_STATUSES).default("new"),
   order: z.coerce.number().int().default(0),
 });
 
@@ -87,7 +84,6 @@ export const exceptionInput = z.object({
   memoryTip: text(2000),
   difficulty: z.enum(DIFFICULTIES).default("medium"),
   relatedExceptions: refs,
-  status: z.enum(EXCEPTION_STATUSES).default("not_memorized"),
 });
 
 export const lessonInput = z.object({
