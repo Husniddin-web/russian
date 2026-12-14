@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, CheckCircle2, Copy, Download, FileJson, History, Loader2, Upload, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ClipboardPaste, Copy, Download, FileJson, History, Loader2, Upload, XCircle } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 import { PageHeader } from "@/components/layout/page-header";
@@ -9,9 +9,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { Segmented } from "@/components/ui/segmented";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState, ErrorState } from "@/components/ui/state";
+import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
 import { apiFetch } from "@/lib/api-client";
 import {
@@ -43,6 +45,8 @@ function Stat({ label, value, tone }: { label: string; value: number; tone?: "da
 function ImportPanel({ initialType }: { initialType: ImportType }) {
   const queryClient = useQueryClient();
   const inputRef = useRef<HTMLInputElement>(null);
+  const [source, setSource] = useState<"paste" | "file">("paste");
+  const [text, setText] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [mode, setMode] = useState<DuplicateMode>("skip");
@@ -50,7 +54,8 @@ function ImportPanel({ initialType }: { initialType: ImportType }) {
 
   const form = (withMode: boolean) => {
     const data = new FormData();
-    data.set("file", file!);
+    if (source === "file") data.set("file", file!);
+    else data.set("text", text);
     if (withMode) data.set("mode", mode);
     return data;
   };
@@ -67,10 +72,14 @@ function ImportPanel({ initialType }: { initialType: ImportType }) {
     },
   });
 
-  const pick = (f: File | undefined) => {
+  const resetResults = () => {
     setResult(null);
     preview.reset();
     commit.reset();
+  };
+
+  const pick = (f: File | undefined) => {
+    resetResults();
     if (!f) return;
     if (!f.name.toLowerCase().endsWith(".json")) return setFileError("Faqat .json fayl tanlang"), setFile(null);
     if (f.size > MAX_SIZE) return setFileError("Fayl hajmi 2 MB dan oshmasligi kerak"), setFile(null);
@@ -79,6 +88,8 @@ function ImportPanel({ initialType }: { initialType: ImportType }) {
   };
 
   const data = preview.data;
+  const ready = source === "file" ? Boolean(file) : text.trim().length > 0;
+  const textTooBig = source === "paste" && new Blob([text]).size > MAX_SIZE;
   const importable = data ? data.valid - (mode === "skip" ? data.duplicates : 0) : 0;
 
   return (
@@ -90,28 +101,58 @@ function ImportPanel({ initialType }: { initialType: ImportType }) {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
-        <div
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault();
-            pick(e.dataTransfer.files[0]);
+        <Segmented
+          ariaLabel="Import usuli"
+          value={source}
+          onChange={(v) => {
+            setSource(v);
+            resetResults();
           }}
-          onClick={() => inputRef.current?.click()}
-          className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border-strong px-6 py-10 text-center hover:bg-subtle"
-        >
-          <Upload className="size-6 text-muted" />
-          {file ? (
-            <p className="text-sm font-medium text-heading">{file.name}</p>
-          ) : (
-            <p className="text-sm text-heading">JSON faylni shu yerga tashlang yoki tanlash uchun bosing</p>
-          )}
-          <p className="text-xs text-muted">Faqat .json, 2 MB gacha. Tur fayl ichidagi &quot;type&quot; maydonidan olinadi.</p>
-          <input ref={inputRef} type="file" accept=".json,application/json" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
-        </div>
-        {fileError && <p className="text-sm text-danger">{fileError}</p>}
+          options={[
+            { value: "paste", label: <><ClipboardPaste /> JSON matnni qo&apos;yish</> },
+            { value: "file", label: <><Upload /> Fayl yuklash</> },
+          ]}
+          className="self-start"
+        />
+        {source === "paste" ? (
+          <div className="flex flex-col gap-1.5">
+            <Textarea
+              value={text}
+              onChange={(e) => {
+                setText(e.target.value);
+                if (preview.data || preview.isError || result) resetResults();
+              }}
+              placeholder='{ "type": "vocabulary", "items": [ ... ] }'
+              spellCheck={false}
+              className="min-h-56 font-mono text-xs"
+            />
+            <p className="text-xs text-muted">AI bergan JSON ni shu yerga to&apos;liq nusxalab qo&apos;ying. Tur &quot;type&quot; maydonidan olinadi.</p>
+            {textTooBig && <p className="text-sm text-danger">Matn hajmi 2 MB dan oshmasligi kerak</p>}
+          </div>
+        ) : (
+          <div
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              pick(e.dataTransfer.files[0]);
+            }}
+            onClick={() => inputRef.current?.click()}
+            className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border-strong px-6 py-10 text-center hover:bg-subtle"
+          >
+            <Upload className="size-6 text-muted" />
+            {file ? (
+              <p className="text-sm font-medium text-heading">{file.name}</p>
+            ) : (
+              <p className="text-sm text-heading">JSON faylni shu yerga tashlang yoki tanlash uchun bosing</p>
+            )}
+            <p className="text-xs text-muted">Faqat .json, 2 MB gacha. Tur fayl ichidagi &quot;type&quot; maydonidan olinadi.</p>
+            <input ref={inputRef} type="file" accept=".json,application/json" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
+          </div>
+        )}
+        {source === "file" && fileError && <p className="text-sm text-danger">{fileError}</p>}
 
-        {file && !data && (
-          <Button onClick={() => preview.mutate()} disabled={preview.isPending} className="self-start">
+        {ready && !data && (
+          <Button onClick={() => preview.mutate()} disabled={preview.isPending || textTooBig} className="self-start">
             {preview.isPending && <Loader2 className="animate-spin" />}
             Tekshirish va ko&apos;rib chiqish
           </Button>
@@ -228,7 +269,7 @@ function ImportPanel({ initialType }: { initialType: ImportType }) {
                 ))}
               </ul>
             )}
-            <Button variant="secondary" className="self-start" onClick={() => { setFile(null); pick(undefined); }}>
+            <Button variant="secondary" className="self-start" onClick={() => { setFile(null); setText(""); pick(undefined); }}>
               Yana import qilish
             </Button>
           </div>

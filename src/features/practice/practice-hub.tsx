@@ -7,7 +7,7 @@ import { MODE_INFO } from "./modes";
 export function PracticeHub() {
   return (
     <>
-      <PageHeader title="Mashqlar" description="O'yinlar bazadagi so'z, istisno va mashqlardan tuziladi. Natijalar statistikaga yoziladi." />
+      <PageHeader title="Mashqlar" description="O'yinlar lug'atdagi so'zlardan avtomatik va tasodifiy tuziladi. Xato topilgan so'zlar takrorlashga qo'shiladi." />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {PRACTICE_MODES.map((mode) => {
           const { title, description, icon: Icon } = MODE_INFO[mode];

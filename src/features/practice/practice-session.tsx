@@ -32,12 +32,12 @@ const ROUND = 10;
 const EMPTY_HINT: Record<PracticeMode, string> = {
   flashcards: "Lug'atga so'z qo'shing.",
   translation: "Lug'atga so'z qo'shing.",
-  multiple_choice: "Kamida 4 ta so'z yoki variantli test mashqlari kerak.",
+  multiple_choice: "Lug'atda kamida 4 ta so'z kerak.",
   match_pairs: "Kamida 3 ta so'z kerak.",
-  fill_blank: "Misol gapi bor so'zlar yoki \"bo'sh joyni to'ldirish\" mashqlarini qo'shing.",
+  fill_blank: "Misol gapi bor so'zlarni qo'shing (gapda so'zning o'zi bo'lishi kerak).",
   gender: "Rodi belgilangan otlar kerak.",
   exception_recall: "Misollari bor istisnolarni qo'shing.",
-  verb_conjugation: "Admin paneldan \"Fe'l tuslanishi\" turidagi mashqlarni qo'shing.",
+  reverse_cards: "Lug'atga so'z qo'shing.",
 };
 
 export function PracticeSession({ mode }: { mode: PracticeMode }) {
@@ -67,9 +67,8 @@ export function PracticeSession({ mode }: { mode: PracticeMode }) {
     const words = data.words as unknown as Word[];
     switch (mode) {
       case "multiple_choice":
-        return buildChoiceQuestions(words, data.exercises as unknown as Exercise[], ROUND);
+        return buildChoiceQuestions(words, [], ROUND);
       case "fill_blank":
-      case "verb_conjugation":
         return data.exercises as unknown as Exercise[];
       case "exception_recall":
         return data.exceptions as unknown as GrammarExceptionItem[];
@@ -156,12 +155,13 @@ export function PracticeSession({ mode }: { mode: PracticeMode }) {
               </div>
             )}
             {mode === "flashcards" && <FlashcardsGame items={items as Word[]} index={index} onAnswer={onAnswer} />}
+            {mode === "reverse_cards" && <FlashcardsGame reverse items={items as Word[]} index={index} onAnswer={onAnswer} />}
             {mode === "translation" && <TranslationGame key={index} items={items as Word[]} index={index} onAnswer={onAnswer} />}
             {mode === "multiple_choice" && (
               <ChoiceGame key={index} items={items as ReturnType<typeof buildChoiceQuestions>} index={index} onAnswer={onAnswer} />
             )}
             {mode === "gender" && <GenderGame key={index} items={items as Word[]} index={index} onAnswer={onAnswer} />}
-            {(mode === "fill_blank" || mode === "verb_conjugation") && (
+            {mode === "fill_blank" && (
               <WrittenExerciseGame key={index} items={items as Exercise[]} index={index} onAnswer={onAnswer} />
             )}
             {mode === "exception_recall" && <ExceptionRecallGame items={items as GrammarExceptionItem[]} index={index} onAnswer={onAnswer} />}

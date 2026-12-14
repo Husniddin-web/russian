@@ -6,7 +6,7 @@ export const PRACTICE_MODES = [
   "fill_blank",
   "gender",
   "exception_recall",
-  "verb_conjugation",
+  "reverse_cards",
 ] as const;
 export type PracticeMode = (typeof PRACTICE_MODES)[number];
 

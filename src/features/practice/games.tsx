@@ -64,8 +64,8 @@ function NextButton({ onClick }: { onClick: () => void }) {
   );
 }
 
-/* 1. Kartochkalar */
-export function FlashcardsGame({ items, index, onAnswer }: GameProps<Word> & { index: number }) {
+/* 1. Kartochkalar (reverse: o'zbekcha -> ruscha) */
+export function FlashcardsGame({ items, index, onAnswer, reverse = false }: GameProps<Word> & { index: number; reverse?: boolean }) {
   const [shown, setShown] = useState(false);
   const w = items[index];
   const answer = (correct: boolean) => {
@@ -75,14 +75,27 @@ export function FlashcardsGame({ items, index, onAnswer }: GameProps<Word> & { i
   return (
     <div className="flex flex-col gap-4">
       <Card className="relative flex min-h-64 flex-col items-center justify-center gap-2 p-8 text-center">
-        <SpeakButton text={w.russian} audioUrl={w.audioUrl} className="absolute right-3 top-3" />
-        <p lang="ru" className="text-4xl font-semibold text-heading">
-          {w.russian}
-        </p>
-        {w.transcription && <p className="text-muted">[{w.transcription}]</p>}
+        {(!reverse || shown) && <SpeakButton text={w.russian} audioUrl={w.audioUrl} className="absolute right-3 top-3" />}
+        {reverse ? (
+          <p className="text-4xl font-semibold text-heading">{w.uzbek}</p>
+        ) : (
+          <>
+            <p lang="ru" className="text-4xl font-semibold text-heading">
+              {w.russian}
+            </p>
+            {w.transcription && <p className="text-muted">[{w.transcription}]</p>}
+          </>
+        )}
         {shown && (
           <div className="mt-4 border-t border-border pt-4">
-            <p className="text-2xl font-semibold text-primary">{w.uzbek}</p>
+            {reverse ? (
+              <p lang="ru" className="text-2xl font-semibold text-primary">
+                {w.russian}
+                {w.transcription && <span className="ml-2 text-base font-normal text-muted">[{w.transcription}]</span>}
+              </p>
+            ) : (
+              <p className="text-2xl font-semibold text-primary">{w.uzbek}</p>
+            )}
             {w.exampleRu && (
               <p lang="ru" className="mt-2 text-sm">
                 {w.exampleRu}
@@ -102,7 +115,7 @@ export function FlashcardsGame({ items, index, onAnswer }: GameProps<Word> & { i
         </div>
       ) : (
         <Button size="lg" onClick={() => setShown(true)}>
-          <Eye /> Tarjimani ko&apos;rsatish
+          <Eye /> {reverse ? "Ruschasini ko'rsatish" : "Tarjimani ko'rsatish"}
         </Button>
       )}
     </div>

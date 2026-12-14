@@ -1,4 +1,4 @@
-import { Brain, Copy, Layers, ListChecks, Puzzle, SpellCheck, Type, Users, type LucideIcon } from "lucide-react";
+import { Brain, Copy, Layers, ListChecks, Puzzle, Repeat, Type, Users, type LucideIcon } from "lucide-react";
 import type { PracticeMode } from "@/types/practice";
 
 export const MODE_INFO: Record<PracticeMode, { title: string; description: string; icon: LucideIcon }> = {
@@ -9,5 +9,5 @@ export const MODE_INFO: Record<PracticeMode, { title: string; description: strin
   fill_blank: { title: "Bo'sh joyni to'ldirish", description: "Gapdagi tushib qolgan so'zni yozing", icon: Copy },
   gender: { title: "Rod o'yini", description: "он, она yoki оно — qaysi biri?", icon: Users },
   exception_recall: { title: "Istisnolarni eslash", description: "Istisnolarni eslang va o'zingizni tekshiring", icon: Brain },
-  verb_conjugation: { title: "Fe'llar", description: "Fe'llarning tuslanishi va shakllari", icon: SpellCheck },
+  reverse_cards: { title: "Teskari kartochkalar", description: "O'zbekcha so'zni ko'ring, ruschasini eslang", icon: Repeat },
 };
