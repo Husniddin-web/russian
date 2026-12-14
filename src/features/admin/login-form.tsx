@@ -1,0 +1,77 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
+import { Loader2 } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { apiFetch } from "@/lib/api-client";
+import { loginSchema, type LoginInput } from "@/lib/validation/auth";
+
+export function LoginForm() {
+  const router = useRouter();
+  const params = useSearchParams();
+  const next = params.get("next");
+  const redirectTo = next?.startsWith("/admin") ? next : "/admin";
+
+  const form = useForm<LoginInput>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { username: "", password: "" },
+  });
+
+  const login = useMutation({
+    mutationFn: (values: LoginInput) =>
+      apiFetch<{ username: string }>("/api/auth/login", { method: "POST", body: JSON.stringify(values) }),
+    onSuccess: () => {
+      router.replace(redirectTo);
+      router.refresh();
+    },
+  });
+
+  const { errors } = form.formState;
+
+  return (
+    <Card>
+      <CardContent className="p-6">
+        <form onSubmit={form.handleSubmit((v) => login.mutate(v))} className="flex flex-col gap-4" noValidate>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="username">Login</Label>
+            <Input
+              id="username"
+              autoComplete="username"
+              aria-invalid={!!errors.username}
+              {...form.register("username")}
+            />
+            {errors.username && <p className="text-xs text-danger">{errors.username.message}</p>}
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="password">Parol</Label>
+            <Input
+              id="password"
+              type="password"
+              autoComplete="current-password"
+              aria-invalid={!!errors.password}
+              {...form.register("password")}
+            />
+            {errors.password && <p className="text-xs text-danger">{errors.password.message}</p>}
+          </div>
+
+          {login.isError && (
+            <p role="alert" className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">
+              {login.error.message}
+            </p>
+          )}
+
+          <Button type="submit" size="lg" disabled={login.isPending} className="mt-2">
+            {login.isPending && <Loader2 className="animate-spin" />}
+            Kirish
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
