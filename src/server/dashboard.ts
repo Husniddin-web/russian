@@ -43,7 +43,7 @@ export async function getDashboardData(): Promise<DashboardData> {
   ] = await Promise.all([
     Word.countDocuments(),
     WordProgress.countDocuments({ status: "learned" }),
-    WordProgress.countDocuments({ dueAt: { $lte: now } }),
+    WordProgress.countDocuments({ $or: [{ dueAt: { $lte: now } }, { inReviewList: true }] }),
     Lesson.countDocuments(),
     Lesson.countDocuments({ completedAt: { $ne: null } }),
     GrammarTopic.countDocuments(),

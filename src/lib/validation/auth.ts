@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod-uz";
 
 export const loginSchema = z.object({
   username: z.string().trim().min(1, "Loginni kiriting"),

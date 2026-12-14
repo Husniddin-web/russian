@@ -3,6 +3,7 @@ import {
   BookOpen,
   Dumbbell,
   FileWarning,
+  FileJson,
   FolderTree,
   GraduationCap,
   LayoutDashboard,
@@ -34,4 +35,5 @@ export const adminNav: NavItem[] = [
   { href: "/admin/exercises", label: "Mashqlar", icon: ListChecks },
   { href: "/admin/resources", label: "Manbalar", icon: Library },
   { href: "/admin/categories", label: "Kategoriyalar", icon: FolderTree },
+  { href: "/admin/import", label: "JSON import / eksport", icon: FileJson },
 ];

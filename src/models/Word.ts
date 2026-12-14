@@ -1,5 +1,5 @@
 import { Schema, model, models, type InferSchemaType, type Model } from "mongoose";
-import { DIFFICULTIES, GENDERS, PARTS_OF_SPEECH } from "@/lib/constants";
+import { DIFFICULTIES, GENDERS, LEVELS, PARTS_OF_SPEECH } from "@/lib/constants";
 import { baseOptions } from "./_shared";
 
 const wordSchema = new Schema(
@@ -14,6 +14,7 @@ const wordSchema = new Schema(
     exampleRu: { type: String, default: "" },
     exampleUz: { type: String, default: "" },
     category: { type: Schema.Types.ObjectId, ref: "Category" },
+    level: { type: String, enum: LEVELS },
     difficulty: { type: String, enum: DIFFICULTIES, default: "easy" },
     notes: { type: String, default: "" },
     grammarTopic: { type: Schema.Types.ObjectId, ref: "GrammarTopic" },
@@ -22,6 +23,7 @@ const wordSchema = new Schema(
   baseOptions,
 );
 wordSchema.index({ russian: 1 });
+wordSchema.index({ category: 1, difficulty: 1, gender: 1 });
 wordSchema.index({ russian: "text", uzbek: "text" });
 
 export type WordDoc = InferSchemaType<typeof wordSchema>;

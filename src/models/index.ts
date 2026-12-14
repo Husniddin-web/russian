@@ -7,3 +7,4 @@ export { Lesson } from "./Lesson";
 export { Resource } from "./Resource";
 export { Word } from "./Word";
 export { WordProgress } from "./WordProgress";
+export { ImportHistory } from "./ImportHistory";

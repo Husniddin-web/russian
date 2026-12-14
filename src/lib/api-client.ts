@@ -16,7 +16,7 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
   try {
     response = await fetch(path, {
       ...init,
-      headers: { "Content-Type": "application/json", ...init?.headers },
+      headers: typeof init?.body === "string" ? { "Content-Type": "application/json", ...init?.headers } : init?.headers,
     });
   } catch {
     throw new ClientApiError(0, "Internet aloqasini tekshiring");
@@ -29,4 +29,13 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
     throw new ClientApiError(response.status, message, body && "error" in body ? body.error.details : undefined);
   }
   return body.data;
+}
+
+export function buildQuery(params: Record<string, string | number | boolean | undefined | null>) {
+  const search = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== undefined && v !== null && v !== "") search.set(k, String(v));
+  }
+  const str = search.toString();
+  return str ? `?${str}` : "";
 }

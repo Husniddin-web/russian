@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/layout/coming-soon";
+import { SeedCategoriesButton } from "@/features/admin/seed-categories-button";
+import { ResourceManager } from "@/features/admin/resources/resource-manager";
 
 export const metadata: Metadata = { title: "Kategoriyalar — admin" };
 
 export default function Page() {
-  return <ComingSoon title="Kategoriyalar" description="Qo'shish, tahrirlash, o'chirish, qidirish va filtrlash." />;
+  return <ResourceManager resource="categories" extraActions={<SeedCategoriesButton />} />;
 }
