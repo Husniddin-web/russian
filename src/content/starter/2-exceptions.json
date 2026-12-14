@@ -1,0 +1,56 @@
+{
+  "type": "exceptions",
+  "version": 1,
+  "items": [
+    {
+      "title": "папа, дедушка, мужчина — erkak rodi",
+      "category": "Исключения рода",
+      "grammar": "otlarning-rodi",
+      "examples": [
+        {
+          "ru": "Мой папа дома.",
+          "uz": "Mening dadam uyda."
+        },
+        {
+          "ru": "Мой дедушка старый.",
+          "uz": "Mening bobom keksa."
+        }
+      ],
+      "explanation": "Bu so'zlar -а bilan tugaydi, lekin erkak kishini bildirgani uchun он rodida. Sifat ham erkak rodida bo'ladi: мой папа, добрый дедушка.",
+      "memoryTip": "Erkak kishi doim он: папа, дедушка, дядя, мужчина.",
+      "difficulty": "easy"
+    },
+    {
+      "title": "кофе — erkak rodi",
+      "category": "Исключения рода",
+      "grammar": "otlarning-rodi",
+      "examples": [
+        {
+          "ru": "Чёрный кофе горячий.",
+          "uz": "Qora qahva issiq."
+        }
+      ],
+      "explanation": "кофе -е bilan tugasa ham оно emas, он rodida: чёрный кофе. Bu so'z o'zgarmaydi (kelishiklarda ham, ko'plikda ham).",
+      "memoryTip": "Qahva — kuchli ichimlik, shuning uchun он.",
+      "difficulty": "easy"
+    },
+    {
+      "title": "день — он, ночь — она",
+      "category": "Исключения рода",
+      "grammar": "otlarning-rodi",
+      "examples": [
+        {
+          "ru": "Хороший день!",
+          "uz": "Yaxshi kun!"
+        },
+        {
+          "ru": "Спокойной ночи!",
+          "uz": "Xayrli tun!"
+        }
+      ],
+      "explanation": "-ь bilan tugagan otlarning rodini oxiridan bilib bo'lmaydi, shuning uchun har birini rodi bilan yodlash kerak.",
+      "memoryTip": "Lug'atda -ь bilan tugagan so'zni ko'rsangiz, rodini ham birga yozib oling.",
+      "difficulty": "medium"
+    }
+  ]
+}

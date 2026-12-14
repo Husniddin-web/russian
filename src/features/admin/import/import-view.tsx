@@ -28,6 +28,7 @@ import {
 } from "@/lib/import-formats";
 import { cn } from "@/lib/utils";
 import type { ImportHistoryItem, ImportPreview, ImportResult } from "@/types/import";
+import { StarterPackButton } from "./starter-pack-button";
 
 const MAX_SIZE = 2 * 1024 * 1024;
 
@@ -400,7 +401,11 @@ export function ImportView() {
   const [type, setType] = useState<ImportType>(fromUrl && IMPORT_TYPES.includes(fromUrl) ? fromUrl : "vocabulary");
   return (
     <>
-      <PageHeader title="JSON import / eksport" description="AI yordamida tayyorlangan kontentni xavfsiz yuklang yoki mavjud kontentni JSON sifatida saqlang." />
+      <PageHeader
+        title="JSON import / eksport"
+        description="AI yordamida tayyorlangan kontentni xavfsiz yuklang yoki mavjud kontentni JSON sifatida saqlang."
+        actions={<StarterPackButton />}
+      />
       <div className="grid gap-6 xl:grid-cols-2">
         <div className="flex flex-col gap-6">
           <ImportPanel initialType={type} />
