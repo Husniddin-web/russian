@@ -1,0 +1,1133 @@
+{
+  "type": "vocabulary",
+  "version": 1,
+  "items": [
+    {
+      "word": "мама",
+      "translation": "ona",
+      "transcription": "mama",
+      "partOfSpeech": "noun",
+      "topic": "Oila",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Моя мама дома.",
+          "uz": "Mening onam uyda."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "f",
+      "plural": "мамы"
+    },
+    {
+      "word": "папа",
+      "translation": "ota, dada",
+      "transcription": "papa",
+      "partOfSpeech": "noun",
+      "topic": "Oila",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Мой папа работает.",
+          "uz": "Mening dadam ishlaydi."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "m",
+      "plural": "папы",
+      "notes": "-а bilan tugasa ham erkak rodi (он)"
+    },
+    {
+      "word": "брат",
+      "translation": "aka, uka",
+      "transcription": "brat",
+      "partOfSpeech": "noun",
+      "topic": "Oila",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Это мой брат.",
+          "uz": "Bu mening akam."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "m",
+      "plural": "братья",
+      "notes": "Ko'pligi noodatiy: братья"
+    },
+    {
+      "word": "сестра",
+      "translation": "opa, singil",
+      "transcription": "sestra",
+      "partOfSpeech": "noun",
+      "topic": "Oila",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Моя сестра читает.",
+          "uz": "Mening singlim o'qiyapti."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "f",
+      "plural": "сёстры"
+    },
+    {
+      "word": "семья",
+      "translation": "oila",
+      "transcription": "sem'ya",
+      "partOfSpeech": "noun",
+      "topic": "Oila",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "У меня большая семья.",
+          "uz": "Mening oilam katta."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "f",
+      "plural": "семьи"
+    },
+    {
+      "word": "друг",
+      "translation": "do'st",
+      "transcription": "drug",
+      "partOfSpeech": "noun",
+      "topic": "Oila",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Он мой друг.",
+          "uz": "U mening do'stim."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "m",
+      "plural": "друзья",
+      "notes": "Ko'pligi noodatiy: друзья"
+    },
+    {
+      "word": "учитель",
+      "translation": "o'qituvchi",
+      "transcription": "uchitel'",
+      "partOfSpeech": "noun",
+      "topic": "Oila",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Учитель говорит.",
+          "uz": "O'qituvchi gapiryapti."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "m",
+      "plural": "учителя",
+      "notes": "-ь bilan tugaydi, erkak rodi"
+    },
+    {
+      "word": "дом",
+      "translation": "uy",
+      "transcription": "dom",
+      "partOfSpeech": "noun",
+      "topic": "Uy",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Это мой дом.",
+          "uz": "Bu mening uyim."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "m",
+      "plural": "дома"
+    },
+    {
+      "word": "стол",
+      "translation": "stol",
+      "transcription": "stol",
+      "partOfSpeech": "noun",
+      "topic": "Uy",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Книга на столе.",
+          "uz": "Kitob stol ustida."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "m",
+      "plural": "столы"
+    },
+    {
+      "word": "стул",
+      "translation": "stul",
+      "transcription": "stul",
+      "partOfSpeech": "noun",
+      "topic": "Uy",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Это новый стул.",
+          "uz": "Bu yangi stul."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "m",
+      "plural": "стулья"
+    },
+    {
+      "word": "окно",
+      "translation": "deraza",
+      "transcription": "okno",
+      "partOfSpeech": "noun",
+      "topic": "Uy",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Окно большое.",
+          "uz": "Deraza katta."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "n",
+      "plural": "окна"
+    },
+    {
+      "word": "дверь",
+      "translation": "eshik",
+      "transcription": "dver'",
+      "partOfSpeech": "noun",
+      "topic": "Uy",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Дверь открыта.",
+          "uz": "Eshik ochiq."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "f",
+      "plural": "двери",
+      "notes": "-ь bilan tugaydi, ayol rodi"
+    },
+    {
+      "word": "книга",
+      "translation": "kitob",
+      "transcription": "kniga",
+      "partOfSpeech": "noun",
+      "topic": "Uy",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Это интересная книга.",
+          "uz": "Bu qiziqarli kitob."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "f",
+      "plural": "книги"
+    },
+    {
+      "word": "ручка",
+      "translation": "ruchka",
+      "transcription": "ruchka",
+      "partOfSpeech": "noun",
+      "topic": "Uy",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Где моя ручка?",
+          "uz": "Mening ruchkam qayerda?"
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "f",
+      "plural": "ручки"
+    },
+    {
+      "word": "телефон",
+      "translation": "telefon",
+      "transcription": "telefon",
+      "partOfSpeech": "noun",
+      "topic": "Uy",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "У меня новый телефон.",
+          "uz": "Menda yangi telefon bor."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "m",
+      "plural": "телефоны"
+    },
+    {
+      "word": "вода",
+      "translation": "suv",
+      "transcription": "voda",
+      "partOfSpeech": "noun",
+      "topic": "Ovqat",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Я пью воду.",
+          "uz": "Men suv ichyapman."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "f",
+      "plural": "воды"
+    },
+    {
+      "word": "хлеб",
+      "translation": "non",
+      "transcription": "khleb",
+      "partOfSpeech": "noun",
+      "topic": "Ovqat",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Хлеб свежий.",
+          "uz": "Non yangi."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "m",
+      "plural": "хлеба"
+    },
+    {
+      "word": "молоко",
+      "translation": "sut",
+      "transcription": "moloko",
+      "partOfSpeech": "noun",
+      "topic": "Ovqat",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Молоко холодное.",
+          "uz": "Sut sovuq."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "n",
+      "notes": "Faqat birlikda ishlatiladi"
+    },
+    {
+      "word": "чай",
+      "translation": "choy",
+      "transcription": "chay",
+      "partOfSpeech": "noun",
+      "topic": "Ovqat",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Я люблю чай.",
+          "uz": "Men choyni yaxshi ko'raman."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "m",
+      "plural": "чаи"
+    },
+    {
+      "word": "яблоко",
+      "translation": "olma",
+      "transcription": "yabloko",
+      "partOfSpeech": "noun",
+      "topic": "Ovqat",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Яблоко красное.",
+          "uz": "Olma qizil."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "n",
+      "plural": "яблоки"
+    },
+    {
+      "word": "город",
+      "translation": "shahar",
+      "transcription": "gorod",
+      "partOfSpeech": "noun",
+      "topic": "Shahar",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Ташкент — большой город.",
+          "uz": "Toshkent katta shahar."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "m",
+      "plural": "города"
+    },
+    {
+      "word": "улица",
+      "translation": "ko'cha",
+      "transcription": "ulitsa",
+      "partOfSpeech": "noun",
+      "topic": "Shahar",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Это красивая улица.",
+          "uz": "Bu chiroyli ko'cha."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "f",
+      "plural": "улицы"
+    },
+    {
+      "word": "школа",
+      "translation": "maktab",
+      "transcription": "shkola",
+      "partOfSpeech": "noun",
+      "topic": "Shahar",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Школа рядом.",
+          "uz": "Maktab yaqinda."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "f",
+      "plural": "школы"
+    },
+    {
+      "word": "машина",
+      "translation": "mashina",
+      "transcription": "mashina",
+      "partOfSpeech": "noun",
+      "topic": "Shahar",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Это новая машина.",
+          "uz": "Bu yangi mashina."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "f",
+      "plural": "машины"
+    },
+    {
+      "word": "работа",
+      "translation": "ish",
+      "transcription": "rabota",
+      "partOfSpeech": "noun",
+      "topic": "Shahar",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Папа на работе.",
+          "uz": "Dadam ishda."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "f",
+      "plural": "работы"
+    },
+    {
+      "word": "море",
+      "translation": "dengiz",
+      "transcription": "more",
+      "partOfSpeech": "noun",
+      "topic": "Shahar",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Море тёплое.",
+          "uz": "Dengiz iliq."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "n",
+      "plural": "моря"
+    },
+    {
+      "word": "кошка",
+      "translation": "mushuk",
+      "transcription": "koshka",
+      "partOfSpeech": "noun",
+      "topic": "Hayvonlar",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Кошка спит.",
+          "uz": "Mushuk uxlayapti."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "f",
+      "plural": "кошки"
+    },
+    {
+      "word": "собака",
+      "translation": "it",
+      "transcription": "sobaka",
+      "partOfSpeech": "noun",
+      "topic": "Hayvonlar",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Это добрая собака.",
+          "uz": "Bu mehribon it."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "f",
+      "plural": "собаки"
+    },
+    {
+      "word": "день",
+      "translation": "kun",
+      "transcription": "den'",
+      "partOfSpeech": "noun",
+      "topic": "Vaqt",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Сегодня хороший день.",
+          "uz": "Bugun yaxshi kun."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "m",
+      "plural": "дни",
+      "notes": "-ь bilan tugaydi, erkak rodi"
+    },
+    {
+      "word": "ночь",
+      "translation": "tun",
+      "transcription": "noch'",
+      "partOfSpeech": "noun",
+      "topic": "Vaqt",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Спокойной ночи!",
+          "uz": "Xayrli tun!"
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "f",
+      "plural": "ночи",
+      "notes": "-ь bilan tugaydi, ayol rodi"
+    },
+    {
+      "word": "утро",
+      "translation": "ertalab, tong",
+      "transcription": "utro",
+      "partOfSpeech": "noun",
+      "topic": "Vaqt",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Доброе утро!",
+          "uz": "Xayrli tong!"
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "n",
+      "plural": "утра"
+    },
+    {
+      "word": "слово",
+      "translation": "so'z",
+      "transcription": "slovo",
+      "partOfSpeech": "noun",
+      "topic": "Vaqt",
+      "level": "A0",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Это новое слово.",
+          "uz": "Bu yangi so'z."
+        }
+      ],
+      "grammar": "otlarning-rodi",
+      "gender": "n",
+      "plural": "слова"
+    },
+    {
+      "word": "новый",
+      "translation": "yangi",
+      "transcription": "novyy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "У меня новый телефон.",
+          "uz": "Menda yangi telefon bor."
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi",
+      "notes": "новый, новая, новое, новые"
+    },
+    {
+      "word": "старый",
+      "translation": "eski; keksa",
+      "transcription": "staryy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Это старый дом.",
+          "uz": "Bu eski uy."
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi"
+    },
+    {
+      "word": "большой",
+      "translation": "katta",
+      "transcription": "bol'shoy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Это большой город.",
+          "uz": "Bu katta shahar."
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi",
+      "notes": "большой, большая, большое, большие"
+    },
+    {
+      "word": "маленький",
+      "translation": "kichik",
+      "transcription": "malen'kiy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "У меня маленькая кошка.",
+          "uz": "Mening kichkina mushugim bor."
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi",
+      "notes": "маленький, маленькая, маленькое, маленькие"
+    },
+    {
+      "word": "хороший",
+      "translation": "yaxshi",
+      "transcription": "khoroshiy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Он хороший друг.",
+          "uz": "U yaxshi do'st."
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi",
+      "notes": "хороший, хорошая, хорошее, хорошие"
+    },
+    {
+      "word": "плохой",
+      "translation": "yomon",
+      "transcription": "plokhoy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Сегодня плохая погода.",
+          "uz": "Bugun ob-havo yomon."
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi"
+    },
+    {
+      "word": "красивый",
+      "translation": "chiroyli",
+      "transcription": "krasivyy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Это красивая улица.",
+          "uz": "Bu chiroyli ko'cha."
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi"
+    },
+    {
+      "word": "молодой",
+      "translation": "yosh",
+      "transcription": "molodoy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Учитель молодой.",
+          "uz": "O'qituvchi yosh."
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi"
+    },
+    {
+      "word": "горячий",
+      "translation": "issiq (narsa)",
+      "transcription": "goryachiy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Чай горячий.",
+          "uz": "Choy issiq."
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi"
+    },
+    {
+      "word": "холодный",
+      "translation": "sovuq",
+      "transcription": "kholodnyy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Вода холодная.",
+          "uz": "Suv sovuq."
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi"
+    },
+    {
+      "word": "белый",
+      "translation": "oq",
+      "transcription": "belyy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "У меня белая машина.",
+          "uz": "Mening oq mashinam bor."
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi"
+    },
+    {
+      "word": "чёрный",
+      "translation": "qora",
+      "transcription": "chyornyy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Я люблю чёрный чай.",
+          "uz": "Men qora choyni yaxshi ko'raman."
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi"
+    },
+    {
+      "word": "красный",
+      "translation": "qizil",
+      "transcription": "krasnyy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Яблоко красное.",
+          "uz": "Olma qizil."
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi"
+    },
+    {
+      "word": "интересный",
+      "translation": "qiziqarli",
+      "transcription": "interesnyy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Это интересная книга.",
+          "uz": "Bu qiziqarli kitob."
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi"
+    },
+    {
+      "word": "добрый",
+      "translation": "mehribon, yaxshi",
+      "transcription": "dobryy",
+      "partOfSpeech": "adjective",
+      "topic": "Sifatlar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Доброе утро!",
+          "uz": "Xayrli tong!"
+        }
+      ],
+      "grammar": "sifatlarning-moslashuvi"
+    },
+    {
+      "word": "читать",
+      "translation": "o'qimoq",
+      "transcription": "chitat'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Я читаю книгу.",
+          "uz": "Men kitob o'qiyapman."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni",
+      "notes": "я читаю, ты читаешь, они читают"
+    },
+    {
+      "word": "писать",
+      "translation": "yozmoq",
+      "transcription": "pisat'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Я пишу слово.",
+          "uz": "Men so'z yozyapman."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni",
+      "notes": "я пишу, ты пишешь, они пишут"
+    },
+    {
+      "word": "говорить",
+      "translation": "gapirmoq",
+      "transcription": "govorit'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Я говорю по-русски.",
+          "uz": "Men ruscha gapiraman."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni",
+      "notes": "я говорю, ты говоришь, они говорят"
+    },
+    {
+      "word": "работать",
+      "translation": "ishlamoq",
+      "transcription": "rabotat'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Мама работает в школе.",
+          "uz": "Onam maktabda ishlaydi."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni"
+    },
+    {
+      "word": "жить",
+      "translation": "yashamoq",
+      "transcription": "zhit'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Мы живём в Ташкенте.",
+          "uz": "Biz Toshkentda yashaymiz."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni",
+      "notes": "я живу, ты живёшь, они живут"
+    },
+    {
+      "word": "знать",
+      "translation": "bilmoq",
+      "transcription": "znat'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Я знаю это слово.",
+          "uz": "Men bu so'zni bilaman."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni"
+    },
+    {
+      "word": "понимать",
+      "translation": "tushunmoq",
+      "transcription": "ponimat'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Ты понимаешь?",
+          "uz": "Tushunyapsanmi?"
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni"
+    },
+    {
+      "word": "делать",
+      "translation": "qilmoq",
+      "transcription": "delat'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Что ты делаешь?",
+          "uz": "Nima qilyapsan?"
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni"
+    },
+    {
+      "word": "любить",
+      "translation": "sevmoq, yaxshi ko'rmoq",
+      "transcription": "lyubit'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Я люблю маму.",
+          "uz": "Men onamni yaxshi ko'raman."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni",
+      "notes": "я люблю, ты любишь, они любят"
+    },
+    {
+      "word": "хотеть",
+      "translation": "xohlamoq",
+      "transcription": "khotet'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Я хочу чай.",
+          "uz": "Men choy xohlayman."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni",
+      "notes": "я хочу, ты хочешь, мы хотим, они хотят"
+    },
+    {
+      "word": "идти",
+      "translation": "bormoq (piyoda)",
+      "transcription": "idti",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Я иду домой.",
+          "uz": "Men uyga ketyapman."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni",
+      "notes": "я иду, ты идёшь, они идут"
+    },
+    {
+      "word": "есть",
+      "translation": "yemoq",
+      "transcription": "yest'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Я ем яблоко.",
+          "uz": "Men olma yeyapman."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni",
+      "notes": "я ем, ты ешь, он ест, мы едим, вы едите, они едят"
+    },
+    {
+      "word": "пить",
+      "translation": "ichmoq",
+      "transcription": "pit'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Я пью воду.",
+          "uz": "Men suv ichyapman."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni",
+      "notes": "я пью, ты пьёшь, они пьют"
+    },
+    {
+      "word": "смотреть",
+      "translation": "qaramoq, tomosha qilmoq",
+      "transcription": "smotret'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Мы смотрим фильм.",
+          "uz": "Biz film ko'ryapmiz."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni",
+      "notes": "я смотрю, ты смотришь, они смотрят"
+    },
+    {
+      "word": "слушать",
+      "translation": "tinglamoq",
+      "transcription": "slushat'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Я слушаю музыку.",
+          "uz": "Men musiqa tinglayapman."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni"
+    },
+    {
+      "word": "спать",
+      "translation": "uxlamoq",
+      "transcription": "spat'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Кошка спит.",
+          "uz": "Mushuk uxlayapti."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni",
+      "notes": "я сплю, ты спишь, они спят"
+    },
+    {
+      "word": "учить",
+      "translation": "o'rganmoq, yodlamoq",
+      "transcription": "uchit'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Я учу русский язык.",
+          "uz": "Men rus tilini o'rganyapman."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni",
+      "notes": "я учу, ты учишь, они учат"
+    },
+    {
+      "word": "играть",
+      "translation": "o'ynamoq",
+      "transcription": "igrat'",
+      "partOfSpeech": "verb",
+      "topic": "Fe'llar",
+      "level": "A1",
+      "difficulty": "easy",
+      "examples": [
+        {
+          "ru": "Дети играют.",
+          "uz": "Bolalar o'ynayapti."
+        }
+      ],
+      "grammar": "fellarning-hozirgi-zamoni"
+    }
+  ]
+}

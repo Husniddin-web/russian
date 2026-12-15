@@ -1,5 +1,5 @@
 import { Schema, model, models, type InferSchemaType, type Model } from "mongoose";
-import { DIFFICULTIES, LEARNING_STATUSES } from "@/lib/constants";
+import { DIFFICULTIES } from "@/lib/constants";
 import { baseOptions, exampleSchema, linkSchema, tableSchema } from "./_shared";
 
 const grammarTopicSchema = new Schema(
@@ -18,7 +18,6 @@ const grammarTopicSchema = new Schema(
     relatedLessons: [{ type: Schema.Types.ObjectId, ref: "Lesson" }],
     links: { type: [linkSchema], default: [] },
     difficulty: { type: String, enum: DIFFICULTIES, default: "easy" },
-    status: { type: String, enum: LEARNING_STATUSES, default: "new" },
     order: { type: Number, default: 0 },
   },
   baseOptions,

@@ -1,0 +1,316 @@
+{
+  "type": "grammar",
+  "version": 1,
+  "items": [
+    {
+      "titleUz": "Kishilik olmoshlari",
+      "titleRu": "Личные местоимения",
+      "slug": "kishilik-olmoshlari",
+      "category": "Olmoshlar",
+      "shortExplanation": "я, ты, он, она, оно, мы, вы, они — gapning egasi bo'ladigan olmoshlar.",
+      "explanation": "Kishilik olmoshlari shaxsni bildiradi va gapda ega bo'lib keladi.\n\nты — yaqin odamga, do'stga, bolaga murojaat. вы — kattalarga, notanish odamga hurmat bilan yoki bir nechta kishiga murojaat.\n\nон / она / оно nafaqat odamga, balki narsaga ham ishlatiladi: so'zning rodiga qarab tanlanadi (стол — он, книга — она, окно — оно).",
+      "rules": [
+        "я — men, ты — sen, он — u (erkak), она — u (ayol), оно — u (o'rta rod)",
+        "мы — biz, вы — siz / sizlar, они — ular",
+        "Hurmat bilan murojaatda вы ishlatiladi",
+        "Narsalar uchun ham он / она / оно ishlatiladi"
+      ],
+      "examples": [
+        {
+          "ru": "Я студент.",
+          "uz": "Men talabaman."
+        },
+        {
+          "ru": "Ты мой друг.",
+          "uz": "Sen mening do'stimsan."
+        },
+        {
+          "ru": "Она дома.",
+          "uz": "U (ayol) uyda."
+        },
+        {
+          "ru": "Мы дома, а они на работе.",
+          "uz": "Biz uydamiz, ular esa ishda."
+        },
+        {
+          "ru": "Где стол? — Он там.",
+          "uz": "Stol qayerda? — U yerda."
+        }
+      ],
+      "tables": [
+        {
+          "title": "Kishilik olmoshlari",
+          "headers": [
+            "Shaxs",
+            "Birlik",
+            "Ko'plik"
+          ],
+          "rows": [
+            [
+              "1-shaxs",
+              "я — men",
+              "мы — biz"
+            ],
+            [
+              "2-shaxs",
+              "ты — sen",
+              "вы — siz, sizlar"
+            ],
+            [
+              "3-shaxs",
+              "он / она / оно — u",
+              "они — ular"
+            ]
+          ]
+        }
+      ],
+      "difficulty": "easy",
+      "order": 1
+    },
+    {
+      "titleUz": "Otlarning rodi",
+      "titleRu": "Род существительных",
+      "slug": "otlarning-rodi",
+      "category": "Rod",
+      "shortExplanation": "Rus tilida har bir ot uch roddan biriga tegishli: он (erkak), она (ayol), оно (o'rta).",
+      "explanation": "O'zbek tilida rod yo'q, rus tilida esa har bir otning rodi bor. Rod sifat, olmosh va o'tgan zamon fe'lining shaklini belgilaydi, shuning uchun uni so'z bilan birga yodlash kerak.\n\nKo'pincha rodni so'zning oxiriga qarab aniqlash mumkin. -ь (yumshatish belgisi) bilan tugagan so'zlar он ham, она ham bo'lishi mumkin: день — он, ночь — она. Bularni yodlab olish kerak.",
+      "rules": [
+        "Undosh yoki -й bilan tugasa — он: дом, стол, чай",
+        "-а yoki -я bilan tugasa — она: книга, семья",
+        "-о yoki -е bilan tugasa — оно: окно, море",
+        "-ь bilan tugasa — он yoki она, yodlash kerak: день (он), ночь (она)",
+        "Erkak kishini bildirsa -а bilan tugasa ham он: папа"
+      ],
+      "examples": [
+        {
+          "ru": "Это дом. Он большой.",
+          "uz": "Bu uy. U katta."
+        },
+        {
+          "ru": "Это книга. Она интересная.",
+          "uz": "Bu kitob. U qiziqarli."
+        },
+        {
+          "ru": "Это окно. Оно открыто.",
+          "uz": "Bu deraza. U ochiq."
+        }
+      ],
+      "tables": [
+        {
+          "title": "Rod va so'z oxiri",
+          "headers": [
+            "Rod",
+            "So'z oxiri",
+            "Misollar"
+          ],
+          "rows": [
+            [
+              "он (erkak)",
+              "undosh, -й, -ь",
+              "дом, чай, день"
+            ],
+            [
+              "она (ayol)",
+              "-а, -я, -ь",
+              "книга, семья, ночь"
+            ],
+            [
+              "оно (o'rta)",
+              "-о, -е",
+              "окно, море"
+            ]
+          ]
+        }
+      ],
+      "relatedWords": [
+        "дом",
+        "стол",
+        "книга",
+        "окно",
+        "день",
+        "ночь",
+        "море",
+        "семья"
+      ],
+      "difficulty": "easy",
+      "order": 2
+    },
+    {
+      "titleUz": "Sifatlarning otga moslashuvi",
+      "titleRu": "Согласование прилагательных",
+      "slug": "sifatlarning-moslashuvi",
+      "category": "Sifatlar",
+      "shortExplanation": "Sifat o'zi bog'langan otning rodi va soniga moslashadi: новый дом, новая книга, новое окно.",
+      "explanation": "Rus tilida sifatning oxiri otga qarab o'zgaradi. Lug'atda sifat erkak rodida beriladi (новый, большой, хороший).\n\nAsosiy qo'shimchalar: он — -ый / -ой / -ий, она — -ая / -яя, оно — -ое / -ее, ko'plik — -ые / -ие.\n\nUrg'u oxirida bo'lsa erkak rodi -ой bilan tugaydi: большой, молодой. г, к, х, ж, ш, ч, щ dan keyin ы o'rniga и yoziladi: маленький — маленькие, хороший — хорошие.",
+      "rules": [
+        "он: -ый, -ой, -ий — новый дом, большой город, хороший друг",
+        "она: -ая, -яя — новая книга, большая школа",
+        "оно: -ое, -ее — новое окно, хорошее утро",
+        "ko'plik: -ые, -ие — новые книги, хорошие друзья"
+      ],
+      "examples": [
+        {
+          "ru": "новый телефон",
+          "uz": "yangi telefon"
+        },
+        {
+          "ru": "новая машина",
+          "uz": "yangi mashina"
+        },
+        {
+          "ru": "новое слово",
+          "uz": "yangi so'z"
+        },
+        {
+          "ru": "новые книги",
+          "uz": "yangi kitoblar"
+        },
+        {
+          "ru": "Это большой и красивый город.",
+          "uz": "Bu katta va chiroyli shahar."
+        }
+      ],
+      "tables": [
+        {
+          "title": "Sifat shakllari",
+          "headers": [
+            "",
+            "он",
+            "она",
+            "оно",
+            "они"
+          ],
+          "rows": [
+            [
+              "yangi",
+              "новый",
+              "новая",
+              "новое",
+              "новые"
+            ],
+            [
+              "katta",
+              "большой",
+              "большая",
+              "большое",
+              "большие"
+            ],
+            [
+              "yaxshi",
+              "хороший",
+              "хорошая",
+              "хорошее",
+              "хорошие"
+            ],
+            [
+              "kichik",
+              "маленький",
+              "маленькая",
+              "маленькое",
+              "маленькие"
+            ]
+          ]
+        }
+      ],
+      "relatedWords": [
+        "новый",
+        "большой",
+        "хороший",
+        "маленький",
+        "красивый",
+        "старый"
+      ],
+      "difficulty": "easy",
+      "order": 3
+    },
+    {
+      "titleUz": "Fe'llarning hozirgi zamoni",
+      "titleRu": "Настоящее время глаголов",
+      "slug": "fellarning-hozirgi-zamoni",
+      "category": "Zamonlar",
+      "shortExplanation": "Hozirgi zamonda fe'l shaxsga qarab o'zgaradi. Ikki asosiy tuslanish bor: -ать (I) va -ить (II).",
+      "explanation": "Fe'lning lug'at shakli (infinitiv) odatda -ть bilan tugaydi: читать, говорить.\n\nI tuslanish (ko'pincha -ать, -ять): -ть olib tashlanadi va -ю, -ешь, -ет, -ем, -ете, -ют qo'shiladi.\nII tuslanish (ko'pincha -ить): -ить olib tashlanadi va -ю, -ишь, -ит, -им, -ите, -ят qo'shiladi.\n\nBa'zi kundalik fe'llar boshqacha tuslanadi va ularni yodlash kerak: жить — живу, писать — пишу, хотеть — хочу, есть — ем, пить — пью.",
+      "rules": [
+        "читать: я читаю, ты читаешь, он читает, мы читаем, вы читаете, они читают",
+        "говорить: я говорю, ты говоришь, он говорит, мы говорим, вы говорите, они говорят",
+        "Hozirgi zamon o'zbek tilidagi -yapman / -aman shakllariga to'g'ri keladi",
+        "Inkor uchun fe'l oldidan не qo'yiladi: Я не знаю."
+      ],
+      "examples": [
+        {
+          "ru": "Я читаю книгу.",
+          "uz": "Men kitob o'qiyapman."
+        },
+        {
+          "ru": "Ты говоришь по-русски?",
+          "uz": "Sen ruscha gapirasanmi?"
+        },
+        {
+          "ru": "Мы работаем в школе.",
+          "uz": "Biz maktabda ishlaymiz."
+        },
+        {
+          "ru": "Они живут в Ташкенте.",
+          "uz": "Ular Toshkentda yashaydi."
+        },
+        {
+          "ru": "Я не знаю.",
+          "uz": "Men bilmayman."
+        }
+      ],
+      "tables": [
+        {
+          "title": "Ikki tuslanish",
+          "headers": [
+            "",
+            "читать (I)",
+            "говорить (II)"
+          ],
+          "rows": [
+            [
+              "я",
+              "читаю",
+              "говорю"
+            ],
+            [
+              "ты",
+              "читаешь",
+              "говоришь"
+            ],
+            [
+              "он / она",
+              "читает",
+              "говорит"
+            ],
+            [
+              "мы",
+              "читаем",
+              "говорим"
+            ],
+            [
+              "вы",
+              "читаете",
+              "говорите"
+            ],
+            [
+              "они",
+              "читают",
+              "говорят"
+            ]
+          ]
+        }
+      ],
+      "relatedWords": [
+        "читать",
+        "работать",
+        "знать",
+        "понимать",
+        "говорить",
+        "любить",
+        "жить"
+      ],
+      "difficulty": "medium",
+      "order": 4
+    }
+  ]
+}

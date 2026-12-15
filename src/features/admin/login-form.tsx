@@ -12,11 +12,14 @@ import { Label } from "@/components/ui/label";
 import { apiFetch } from "@/lib/api-client";
 import { loginSchema, type LoginInput } from "@/lib/validation/auth";
 
-export function LoginForm() {
+/** Admin (.env) va o'quvchi (admin yaratgan akkaunt) uchun umumiy kirish formasi. */
+export function LoginForm({ kind = "admin" }: { kind?: "admin" | "user" }) {
   const router = useRouter();
   const params = useSearchParams();
   const next = params.get("next");
-  const redirectTo = next?.startsWith("/admin") ? next : "/admin";
+  const home = kind === "admin" ? "/admin" : "/dashboard";
+  const allowed = kind === "admin" ? next?.startsWith("/admin") : next?.startsWith("/") && !next.startsWith("//") && !next.startsWith("/admin");
+  const redirectTo = next && allowed ? next : home;
 
   const form = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
@@ -25,7 +28,7 @@ export function LoginForm() {
 
   const login = useMutation({
     mutationFn: (values: LoginInput) =>
-      apiFetch<{ username: string }>("/api/auth/login", { method: "POST", body: JSON.stringify(values) }),
+      apiFetch<{ success: boolean }>(kind === "admin" ? "/api/auth/login" : "/api/auth/user-login", { method: "POST", body: JSON.stringify(values) }),
     onSuccess: () => {
       router.replace(redirectTo);
       router.refresh();

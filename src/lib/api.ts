@@ -1,6 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
-import { ZodError } from "zod";
+import { ZodError, z } from "zod";
+import "@/lib/validation/zod-uz";
 
 export class ApiError extends Error {
   constructor(
@@ -30,7 +31,7 @@ export function handler<Args extends unknown[]>(fn: (...args: Args) => Promise<R
       }
       if (error instanceof ZodError) {
         return NextResponse.json(
-          { error: { message: "Ma'lumotlar noto'g'ri", details: error.flatten().fieldErrors } },
+          { error: { message: "Ma'lumotlar noto'g'ri", details: z.flattenError(error).fieldErrors } },
           { status: 400 },
         );
       }

@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, FileWarning, GraduationCap, Languages, Pencil } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
+import { StarterPackButton } from "./import/starter-pack-button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -27,7 +28,7 @@ export function AdminOverview() {
 
   return (
     <>
-      <PageHeader title="Umumiy ko'rinish" description="Platformadagi barcha kontent bir joyda." />
+      <PageHeader title="Umumiy ko'rinish" description="Platformadagi barcha kontent bir joyda." actions={<StarterPackButton />} />
 
       {isError ? (
         <ErrorState message={error.message} onRetry={() => refetch()} />

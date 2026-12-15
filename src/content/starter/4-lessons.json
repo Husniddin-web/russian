@@ -1,0 +1,182 @@
+{
+  "type": "lessons",
+  "version": 1,
+  "items": [
+    {
+      "title": "Salomlashish va tanishuv",
+      "slug": "salomlashish-va-tanishuv",
+      "level": "A0",
+      "order": 1,
+      "description": "Salomlashish, o'zini tanishtirish va kishilik olmoshlari.",
+      "objectives": [
+        "Salomlashish va xayrlashishni bilish",
+        "O'zini tanishtira olish: Меня зовут ...",
+        "я, ты, он, она, мы, вы, они olmoshlarini ishlata olish"
+      ],
+      "content": "Salomlashish:\nПривет! — Salom! (do'stlarga)\nЗдравствуйте! — Assalomu alaykum! (hurmat bilan)\nДоброе утро! / Добрый день! / Добрый вечер! — Xayrli tong / kun / kech!\nПока! / До свидания! — Xayr! / Ko'rishguncha!\n\nTanishuv:\nКак тебя зовут? — Isming nima?\nКак вас зовут? — Ismingiz nima? (hurmat bilan)\nМеня зовут Али. — Mening ismim Ali.\nОчень приятно! — Juda xursandman!\n\nEsda tuting: rus tilida \"bo'lmoq\" fe'li hozirgi zamonda tushib qoladi. \"Men talabaman\" — Я студент (so'zma-so'z: \"Men talaba\").",
+      "grammar": [
+        "kishilik-olmoshlari"
+      ],
+      "words": [
+        "мама",
+        "папа",
+        "брат",
+        "сестра",
+        "семья",
+        "друг",
+        "учитель"
+      ],
+      "examples": [
+        {
+          "ru": "Привет! Меня зовут Али.",
+          "uz": "Salom! Mening ismim Ali."
+        },
+        {
+          "ru": "Здравствуйте! Как вас зовут?",
+          "uz": "Assalomu alaykum! Ismingiz nima?"
+        },
+        {
+          "ru": "Это мой брат. Он студент.",
+          "uz": "Bu mening akam. U talaba."
+        },
+        {
+          "ru": "Очень приятно!",
+          "uz": "Juda xursandman!"
+        }
+      ]
+    },
+    {
+      "title": "Bu nima? Otlar va ularning rodi",
+      "slug": "bu-nima-otlar-va-rod",
+      "level": "A0",
+      "order": 2,
+      "description": "Это ... konstruksiyasi, narsalarni nomlash va otning rodini aniqlash.",
+      "objectives": [
+        "Что это? — Это ... savol-javobini tuzish",
+        "Otning rodini oxiriga qarab aniqlash",
+        "он / она / оно bilan narsalarga ishora qilish"
+      ],
+      "content": "Что это? — Bu nima?\nЭто стол. — Bu stol.\nКто это? — Bu kim? (odam va hayvonlar uchun)\nЭто мама. — Bu onam.\n\nRus tilida har bir otning rodi bor. Rodni so'zning oxiri ko'rsatadi:\n• undosh bilan tugasa — он: дом, стол, телефон\n• -а / -я bilan tugasa — она: книга, ручка, семья\n• -о / -е bilan tugasa — оно: окно, яблоко, море\n\nIkkinchi gapda otni olmosh bilan almashtiramiz: Это книга. Она новая.",
+      "grammar": [
+        "otlarning-rodi"
+      ],
+      "words": [
+        "дом",
+        "стол",
+        "стул",
+        "окно",
+        "дверь",
+        "книга",
+        "ручка",
+        "телефон",
+        "яблоко"
+      ],
+      "examples": [
+        {
+          "ru": "Что это? — Это окно.",
+          "uz": "Bu nima? — Bu deraza."
+        },
+        {
+          "ru": "Кто это? — Это папа.",
+          "uz": "Bu kim? — Bu dadam."
+        },
+        {
+          "ru": "Это книга. Она интересная.",
+          "uz": "Bu kitob. U qiziqarli."
+        }
+      ],
+      "exceptions": [
+        "папа, дедушка, мужчина — erkak rodi",
+        "день — он, ночь — она"
+      ]
+    },
+    {
+      "title": "Qanday? Sifatlar",
+      "slug": "qanday-sifatlar",
+      "level": "A0",
+      "order": 3,
+      "description": "Narsalarni tasvirlash: katta, kichik, yangi, eski va sifatning otga moslashuvi.",
+      "objectives": [
+        "Какой? Какая? Какое? Какие? savollarini ishlatish",
+        "Sifatni otning rodiga moslash",
+        "Ranglar va asosiy sifatlarni yodlash"
+      ],
+      "content": "Sifat \"qanday?\" savoliga javob beradi va otning rodiga moslashadi:\nКакой дом? — Большой дом. (он)\nКакая книга? — Интересная книга. (она)\nКакое окно? — Большое окно. (оно)\nКакие книги? — Новые книги. (ko'plik)\n\nSifat ot oldida ham, gapning oxirida ham kelishi mumkin:\nНовая машина. — Yangi mashina.\nМашина новая. — Mashina yangi.",
+      "grammar": [
+        "sifatlarning-moslashuvi"
+      ],
+      "words": [
+        "новый",
+        "старый",
+        "большой",
+        "маленький",
+        "хороший",
+        "плохой",
+        "красивый",
+        "белый",
+        "чёрный",
+        "красный"
+      ],
+      "examples": [
+        {
+          "ru": "Какой это город? — Это большой город.",
+          "uz": "Bu qanday shahar? — Bu katta shahar."
+        },
+        {
+          "ru": "У меня новая машина.",
+          "uz": "Menda yangi mashina bor."
+        },
+        {
+          "ru": "Чай горячий, а вода холодная.",
+          "uz": "Choy issiq, suv esa sovuq."
+        }
+      ],
+      "exceptions": [
+        "кофе — erkak rodi"
+      ]
+    },
+    {
+      "title": "Men nima qilyapman? Hozirgi zamon",
+      "slug": "hozirgi-zamon-fellari",
+      "level": "A1",
+      "order": 4,
+      "description": "Kundalik fe'llar va ularning hozirgi zamondagi shakllari.",
+      "objectives": [
+        "-ать va -ить fe'llarini tuslash",
+        "Что ты делаешь? savoliga javob berish",
+        "не bilan inkor gap tuzish"
+      ],
+      "content": "Что ты делаешь? — Nima qilyapsan?\nЯ читаю. — Men o'qiyapman.\n\nI tuslanish (-ать): читать → я читаю, ты читаешь, он читает, мы читаем, вы читаете, они читают\nII tuslanish (-ить): говорить → я говорю, ты говоришь, он говорит, мы говорим, вы говорите, они говорят\n\nBa'zi fe'llarni alohida yodlang:\nжить → я живу, ты живёшь\nписать → я пишу, ты пишешь\nхотеть → я хочу, ты хочешь, мы хотим\n\nInkor: Я не знаю. — Men bilmayman. Он не работает. — U ishlamaydi.",
+      "grammar": [
+        "fellarning-hozirgi-zamoni",
+        "kishilik-olmoshlari"
+      ],
+      "words": [
+        "читать",
+        "писать",
+        "говорить",
+        "работать",
+        "жить",
+        "знать",
+        "понимать",
+        "делать",
+        "любить",
+        "хотеть"
+      ],
+      "examples": [
+        {
+          "ru": "Что ты делаешь? — Я читаю книгу.",
+          "uz": "Nima qilyapsan? — Kitob o'qiyapman."
+        },
+        {
+          "ru": "Где вы живёте? — Мы живём в Ташкенте.",
+          "uz": "Qayerda yashaysiz? — Toshkentda yashaymiz."
+        },
+        {
+          "ru": "Я не понимаю.",
+          "uz": "Men tushunmayapman."
+        }
+      ]
+    }
+  ]
+}

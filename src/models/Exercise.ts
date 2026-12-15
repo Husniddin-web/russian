@@ -10,10 +10,12 @@ const exerciseSchema = new Schema(
     answer: { type: String, required: true },
     explanation: { type: String, default: "" },
     lesson: { type: Schema.Types.ObjectId, ref: "Lesson" },
+    grammarTopic: { type: Schema.Types.ObjectId, ref: "GrammarTopic" },
     difficulty: { type: String, enum: DIFFICULTIES, default: "easy" },
   },
   baseOptions,
 );
+exerciseSchema.index({ type: 1 });
 
 export type ExerciseDoc = InferSchemaType<typeof exerciseSchema>;
 export const Exercise: Model<ExerciseDoc> = models.Exercise ?? model("Exercise", exerciseSchema);

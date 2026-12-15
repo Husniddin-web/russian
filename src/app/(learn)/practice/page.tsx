@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/layout/coming-soon";
+import { PracticeHub } from "@/features/practice/practice-hub";
 
 export const metadata: Metadata = { title: "Mashqlar" };
 
 export default function Page() {
-  return <ComingSoon title="Mashqlar" description="O'yinlar va mashqlar orqali bilimingizni mustahkamlang." />;
+  return <PracticeHub />;
 }

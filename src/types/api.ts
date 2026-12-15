@@ -21,3 +21,35 @@ export type AdminStats = {
   counts: { words: number; grammar: number; exceptions: number; lessons: number };
   recentUpdates: { id: string; kind: "word" | "lesson" | "grammar"; title: string; updatedAt: string }[];
 };
+
+export type Paginated<T> = {
+  items: T[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+};
+
+export type ChartPoint = { label: string; value: number };
+
+export type StatisticsData = {
+  totals: {
+    totalWords: number;
+    learnedWords: number;
+    learningWords: number;
+    unlearnedWords: number;
+    wordsToReview: number;
+    completedLessons: number;
+    totalLessons: number;
+    grammarCompleted: number;
+    totalGrammar: number;
+    exceptionsMemorized: number;
+    totalExceptions: number;
+  };
+  streak: number;
+  accuracy: number | null;
+  accuracyByMode: { mode: string; sessions: number; accuracy: number }[];
+  daily: ChartPoint[];
+  weekly: ChartPoint[];
+  monthly: ChartPoint[];
+};
