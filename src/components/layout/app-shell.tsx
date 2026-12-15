@@ -1,72 +1,90 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import NextLink from "next/link";
+import { usePathname as useNextPathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Suspense, useEffect, useState } from "react";
+import { LanguageSwitcher } from "@/components/learn/language-switcher";
+import { Link as LocaleLink, usePathname as useLocalePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { adminNav, learnerNav, type NavItem } from "./nav";
+import { adminNav, learnerNav } from "./nav";
 
-const VARIANTS = {
-  learn: { items: learnerNav, subtitle: "O'rganish platformasi", exactRoot: undefined },
-  admin: { items: adminNav, subtitle: "Admin panel", exactRoot: "/admin" },
-} as const;
+type Variant = "learn" | "admin";
 
 function isActive(pathname: string, href: string, exact: boolean) {
   return exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function NavLinks({ items, exactRoot }: { items: NavItem[]; exactRoot?: string }) {
-  const pathname = usePathname();
+const linkClass = (active: boolean) =>
+  cn(
+    "flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors",
+    active ? "bg-primary-soft text-primary" : "text-foreground hover:bg-subtle hover:text-heading",
+  );
+
+/** O'quvchi menyusi: til prefiksini saqlaydigan havolalar. */
+function LearnLinks() {
+  const t = useTranslations("nav");
+  const pathname = useLocalePathname();
   return (
     <nav className="flex flex-col gap-0.5">
-      {items.map(({ href, label, icon: Icon }) => {
-        const active = isActive(pathname, href, href === exactRoot);
+      {learnerNav.map(({ href, key, icon: Icon }) => {
+        const active = isActive(pathname, href, false);
         return (
-          <Link
-            key={href}
-            href={href}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors",
-              active ? "bg-primary-soft text-primary" : "text-foreground hover:bg-subtle hover:text-heading",
-            )}
-          >
+          <LocaleLink key={href} href={href} aria-current={active ? "page" : undefined} className={linkClass(active)}>
             <Icon className="size-[18px]" />
-            {label}
-          </Link>
+            {t(key)}
+          </LocaleLink>
         );
       })}
     </nav>
   );
 }
 
-function Brand({ subtitle }: { subtitle: string }) {
+/** Admin menyusi: tilsiz /admin manzillari. */
+function AdminLinks() {
+  const pathname = useNextPathname();
   return (
-    <Link href="/dashboard" className="flex items-center gap-2.5 px-3">
-      <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white">
-        Рус
-      </span>
-      <span className="flex flex-col leading-tight">
-        <span className="text-[15px] font-semibold text-heading">Rus tili</span>
-        <span className="text-xs text-muted">{subtitle}</span>
-      </span>
-    </Link>
+    <nav className="flex flex-col gap-0.5">
+      {adminNav.map(({ href, label, icon: Icon }) => {
+        const active = isActive(pathname, href, href === "/admin");
+        return (
+          <NextLink key={href} href={href} aria-current={active ? "page" : undefined} className={linkClass(active)}>
+            <Icon className="size-[18px]" />
+            {label}
+          </NextLink>
+        );
+      })}
+    </nav>
   );
 }
 
-export function AppShell({
-  variant,
-  footer,
-  children,
-}: {
-  variant: keyof typeof VARIANTS;
-  footer?: React.ReactNode;
-  children: React.ReactNode;
-}) {
-  const { items, subtitle, exactRoot } = VARIANTS[variant];
+function Brand({ variant }: { variant: Variant }) {
+  const t = useTranslations("nav");
+  const inner = (
+    <>
+      <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white">Рус</span>
+      <span className="flex flex-col leading-tight">
+        <span className="text-[15px] font-semibold text-heading">{t("brand")}</span>
+        <span className="text-xs text-muted">{variant === "admin" ? "Admin panel" : t("subtitle")}</span>
+      </span>
+    </>
+  );
+  return variant === "admin" ? (
+    <NextLink href="/admin" className="flex items-center gap-2.5 px-3">
+      {inner}
+    </NextLink>
+  ) : (
+    <LocaleLink href="/dashboard" className="flex items-center gap-2.5 px-3">
+      {inner}
+    </LocaleLink>
+  );
+}
+
+export function AppShell({ variant, footer, children }: { variant: Variant; footer?: React.ReactNode; children: React.ReactNode }) {
+  const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = useNextPathname();
 
   // Sahifa o'zgarganda mobil menyuni yopish.
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -74,10 +92,13 @@ export function AppShell({
 
   const sidebar = (
     <div className="flex h-full flex-col gap-6 px-3 py-5">
-      <Brand subtitle={subtitle} />
-      <div className="flex-1 overflow-y-auto">
-        <NavLinks items={items} exactRoot={exactRoot} />
-      </div>
+      <Brand variant={variant} />
+      <div className="flex-1 overflow-y-auto">{variant === "admin" ? <AdminLinks /> : <LearnLinks />}</div>
+      {variant === "learn" && (
+        <Suspense>
+          <LanguageSwitcher className="mx-3" />
+        </Suspense>
+      )}
       {footer}
     </div>
   );
@@ -86,13 +107,13 @@ export function AppShell({
     <div className="min-h-screen lg:pl-64">
       <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-border bg-surface lg:block">{sidebar}</aside>
 
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-surface px-4 lg:hidden">
-        <Brand subtitle={subtitle} />
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-surface px-4 lg:hidden">
+        <Brand variant={variant} />
         <button
           type="button"
           onClick={() => setOpen(true)}
           className="flex size-10 items-center justify-center rounded-lg hover:bg-subtle"
-          aria-label="Menyuni ochish"
+          aria-label={t("openMenu")}
         >
           <Menu className="size-5" />
         </button>
@@ -106,7 +127,7 @@ export function AppShell({
               type="button"
               onClick={() => setOpen(false)}
               className="absolute right-3 top-4 flex size-9 items-center justify-center rounded-lg hover:bg-subtle"
-              aria-label="Menyuni yopish"
+              aria-label={t("closeMenu")}
             >
               <X className="size-5" />
             </button>

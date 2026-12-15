@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +23,7 @@ export function Sheet({
   footer?: React.ReactNode;
   className?: string;
 }) {
+  const t = useTranslations("common");
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -48,7 +50,7 @@ export function Sheet({
             type="button"
             onClick={onClose}
             className="flex size-9 shrink-0 items-center justify-center rounded-lg hover:bg-subtle"
-            aria-label="Yopish"
+            aria-label={t("close")}
           >
             <X className="size-5" />
           </button>

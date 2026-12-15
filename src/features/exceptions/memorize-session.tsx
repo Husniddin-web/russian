@@ -1,10 +1,10 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Brain, Eye, Lightbulb } from "lucide-react";
-import Link from "next/link";
+import { ArrowLeft, Brain, Lightbulb } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { ExampleList } from "@/components/learn/examples";
+import { FlipCard } from "@/components/learn/flip-card";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -12,8 +12,9 @@ import { Progress } from "@/components/ui/progress";
 import { Segmented } from "@/components/ui/segmented";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState, ErrorState } from "@/components/ui/state";
+import { Link } from "@/i18n/navigation";
 import { apiFetch, buildQuery } from "@/lib/api-client";
-import { EXCEPTION_STATUS_LABELS, type ExceptionStatus } from "@/lib/constants";
+import { EXCEPTION_STATUSES, type ExceptionStatus } from "@/lib/constants";
 import type { Paginated } from "@/types/api";
 import type { GrammarExceptionItem } from "@/types/content";
 import { learningApi, useLearningAction } from "../learn/hooks";
@@ -21,6 +22,10 @@ import { learningApi, useLearningAction } from "../learn/hooks";
 type Scope = "not_memorized" | "learning" | "all";
 
 export function MemorizeSession() {
+  const t = useTranslations("memorize");
+  const tc = useTranslations("common");
+  const tn = useTranslations("nav");
+  const te = useTranslations("labels.exceptionStatus");
   const [scope, setScope] = useState<Scope>("not_memorized");
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -42,16 +47,16 @@ export function MemorizeSession() {
 
   const back = (
     <Link href="/exceptions" className={buttonVariants({ variant: "secondary" })}>
-      <ArrowLeft /> Istisnolar
+      <ArrowLeft /> {tn("exceptions")}
     </Link>
   );
 
   return (
     <>
-      <PageHeader title="Istisnolarni yodlash" description="Sarlavhani o'qing, misollarni eslashga urinib ko'ring, keyin javobni oching." actions={back} />
+      <PageHeader title={t("title")} description={t("subtitle")} actions={back} />
       <div className="mx-auto flex max-w-2xl flex-col gap-5">
         <Segmented
-          ariaLabel="Qaysi istisnolar"
+          ariaLabel={t("scope")}
           value={scope}
           onChange={(v) => {
             setScope(v);
@@ -59,22 +64,22 @@ export function MemorizeSession() {
             setRevealed(false);
           }}
           options={[
-            { value: "not_memorized", label: "Yodlanmagan" },
-            { value: "learning", label: "O'rganilmoqda" },
-            { value: "all", label: "Hammasi" },
+            { value: "not_memorized", label: te("not_memorized") },
+            { value: "learning", label: te("learning") },
+            { value: "all", label: tc("all") },
           ]}
           className="self-start"
         />
         {isPending ? (
-          <Skeleton className="h-72 rounded-2xl" />
+          <Skeleton className="h-80 rounded-2xl" />
         ) : isError ? (
           <ErrorState message={error.message} onRetry={() => refetch()} />
         ) : !current ? (
           <Card>
             <EmptyState
               icon={Brain}
-              title={items.length ? "Barchasini ko'rib chiqdingiz!" : "Bu ro'yxatda istisno yo'q"}
-              description={items.length ? "Natijalar saqlandi. Boshqa ro'yxatni tanlashingiz mumkin." : "Boshqa ro'yxatni tanlang yoki istisnolar qo'shing."}
+              title={items.length ? t("allDone") : t("emptyList")}
+              description={items.length ? t("allDoneHint") : t("emptyListHint")}
               action={
                 items.length > 0 && (
                   <Button
@@ -83,7 +88,7 @@ export function MemorizeSession() {
                       refetch();
                     }}
                   >
-                    Qaytadan boshlash
+                    {t("restart")}
                   </Button>
                 )
               }
@@ -92,47 +97,62 @@ export function MemorizeSession() {
         ) : (
           <>
             <div className="flex items-center gap-3 text-sm text-muted">
-              <Progress value={(index / items.length) * 100} label="Jarayon" />
-              <span className="shrink-0">
+              <Progress value={(index / items.length) * 100} label={tc("progress")} />
+              <span className="shrink-0 tabular-nums">
                 {index + 1} / {items.length}
               </span>
             </div>
-            <Card className="flex flex-col gap-5 p-6">
-              <div>
-                {current.category && <p className="text-xs text-muted">{current.category.name}</p>}
-                <h2 className="mt-1 text-xl font-semibold">{current.title}</h2>
-                {current.grammarTopic && <p className="mt-1 text-sm text-muted">Qoida: {current.grammarTopic.titleUz}</p>}
-              </div>
-              {revealed ? (
-                <>
-                  <ExampleList examples={current.examples} />
-                  {current.explanation && <p className="whitespace-pre-line text-[15px]">{current.explanation}</p>}
+            <FlipCard
+              key={current.id}
+              flipped={revealed}
+              onFlip={() => setRevealed((r) => !r)}
+              label={current.title}
+              hint={t("flip")}
+              className="min-h-80"
+              front={
+                <div className="flex w-full flex-col items-center gap-4">
+                  {current.grammarTopic && <p className="text-xs font-medium uppercase tracking-wide text-muted">{current.grammarTopic.titleUz}</p>}
+                  <h2 className="text-2xl font-semibold">{current.title}</h2>
+                  <ul className="flex w-full max-w-md flex-col gap-2">
+                    {current.examples.map((e, i) => (
+                      <li key={i} className="rounded-xl bg-subtle px-4 py-2 text-[15px]">
+                        {e.uz || "—"}
+                      </li>
+                    ))}
+                  </ul>
+                  {!current.examples.length && <p className="text-sm text-muted">{t("recall")}</p>}
+                </div>
+              }
+              back={
+                <div className="flex w-full flex-col gap-4 text-left">
+                  <h2 className="text-center text-lg font-semibold">{current.title}</h2>
+                  <ul className="flex flex-col gap-2">
+                    {current.examples.map((e, i) => (
+                      <li key={i} className="rounded-xl border border-border px-4 py-2">
+                        <p lang="ru" className="font-medium text-heading">
+                          {e.ru}
+                        </p>
+                        {e.uz && <p className="text-sm text-muted">{e.uz}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                  {current.explanation && <p className="whitespace-pre-line text-sm leading-relaxed">{current.explanation}</p>}
                   {current.memoryTip && (
                     <div className="flex gap-3 rounded-xl bg-primary-soft p-3 text-sm text-heading">
                       <Lightbulb className="size-5 shrink-0 text-primary" />
                       <p>{current.memoryTip}</p>
                     </div>
                   )}
-                </>
-              ) : (
-                <p className="rounded-xl bg-subtle px-4 py-6 text-center text-sm text-muted">
-                  Bu istisnoga oid so&apos;zlar va sababini eslang...
-                </p>
-              )}
-            </Card>
-            {revealed ? (
-              <div className="grid grid-cols-3 gap-2">
-                {(["not_memorized", "learning", "memorized"] as const).map((s) => (
-                  <Button key={s} variant={s === "memorized" ? "primary" : "secondary"} onClick={() => next(s)}>
-                    {EXCEPTION_STATUS_LABELS[s]}
-                  </Button>
-                ))}
-              </div>
-            ) : (
-              <Button size="lg" onClick={() => setRevealed(true)}>
-                <Eye /> Javobni ko&apos;rsatish
-              </Button>
-            )}
+                </div>
+              }
+            />
+            <div className={revealed ? "grid animate-rise grid-cols-3 gap-2" : "invisible grid grid-cols-3 gap-2"} aria-hidden={!revealed}>
+              {EXCEPTION_STATUSES.map((s) => (
+                <Button key={s} tabIndex={revealed ? 0 : -1} variant={s === "memorized" ? "primary" : "secondary"} onClick={() => next(s)}>
+                  {te(s)}
+                </Button>
+              ))}
+            </div>
           </>
         )}
       </div>

@@ -1,10 +1,12 @@
 "use client";
 
 import { Volume2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 /** Audio havolasi bo'lsa uni, bo'lmasa brauzerning ruscha ovozini ishlatadi. */
 export function SpeakButton({ text, audioUrl, className }: { text: string; audioUrl?: string; className?: string }) {
+  const t = useTranslations("common");
   const speak = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (audioUrl) {
@@ -22,7 +24,8 @@ export function SpeakButton({ text, audioUrl, className }: { text: string; audio
     <button
       type="button"
       onClick={speak}
-      aria-label="Talaffuzni eshitish"
+      aria-label={t("listen")}
+      title={t("listen")}
       className={cn("inline-flex size-9 items-center justify-center rounded-lg text-muted hover:bg-subtle hover:text-primary", className)}
     >
       <Volume2 className="size-[18px]" />

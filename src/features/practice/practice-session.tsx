@@ -1,15 +1,15 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Dumbbell, Trophy } from "lucide-react";
-import Link from "next/link";
+import { ArrowLeft, CheckCircle2, Dumbbell, RotateCcw } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState, ErrorState } from "@/components/ui/state";
+import { Link } from "@/i18n/navigation";
 import { apiFetch } from "@/lib/api-client";
 import type { Exercise, GrammarExceptionItem, Word } from "@/types/content";
 import type { PracticeData, PracticeMode } from "@/types/practice";
@@ -25,23 +25,46 @@ import {
   buildChoiceQuestions,
   type Answer,
 } from "./games";
-import { MODE_INFO } from "./modes";
+import { EMPTY_KEY, MODE_ICON } from "./modes";
 
 const ROUND = 10;
 
-const EMPTY_HINT: Record<PracticeMode, string> = {
-  flashcards: "Lug'atga so'z qo'shing.",
-  translation: "Lug'atga so'z qo'shing.",
-  multiple_choice: "Lug'atda kamida 4 ta so'z kerak.",
-  match_pairs: "Kamida 3 ta so'z kerak.",
-  fill_blank: "Misol gapi bor so'zlarni qo'shing (gapda so'zning o'zi bo'lishi kerak).",
-  gender: "Rodi belgilangan otlar kerak.",
-  exception_recall: "Misollari bor istisnolarni qo'shing.",
-  reverse_cards: "Lug'atga so'z qo'shing.",
-};
+/** Raund natijasi: foiz halqasi. */
+function ScoreRing({ correct, total }: { correct: number; total: number }) {
+  const pct = total ? correct / total : 0;
+  const r = 52;
+  const c = 2 * Math.PI * r;
+  return (
+    <div className="relative size-36">
+      <svg viewBox="0 0 120 120" className="size-full -rotate-90">
+        <circle cx="60" cy="60" r={r} fill="none" strokeWidth="10" className="stroke-subtle" />
+        <circle
+          cx="60"
+          cy="60"
+          r={r}
+          fill="none"
+          strokeWidth="10"
+          strokeLinecap="round"
+          className="stroke-primary transition-[stroke-dashoffset] duration-1000 ease-out"
+          strokeDasharray={c}
+          strokeDashoffset={c * (1 - pct)}
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="text-3xl font-semibold tabular-nums text-heading">{Math.round(pct * 100)}%</span>
+        <span className="text-sm tabular-nums text-muted">
+          {correct} / {total}
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export function PracticeSession({ mode }: { mode: PracticeMode }) {
-  const info = MODE_INFO[mode];
+  const t = useTranslations("practice");
+  const tm = useTranslations("practice.modes");
+  const tc = useTranslations("common");
+  const Icon = MODE_ICON[mode];
   const queryClient = useQueryClient();
   const [round, setRound] = useState(0);
   const [index, setIndex] = useState(0);
@@ -107,7 +130,7 @@ export function PracticeSession({ mode }: { mode: PracticeMode }) {
 
   const back = (
     <Link href="/practice" className={buttonVariants({ variant: "secondary" })}>
-      <ArrowLeft /> Mashqlar
+      <ArrowLeft /> {t("back")}
     </Link>
   );
 
@@ -115,7 +138,7 @@ export function PracticeSession({ mode }: { mode: PracticeMode }) {
 
   return (
     <>
-      <PageHeader title={info.title} description={info.description} actions={back} />
+      <PageHeader title={tm(mode)} description={tm(`${mode}Text`)} actions={back} />
       <div className="mx-auto flex max-w-2xl flex-col gap-5">
         {isPending ? (
           <Skeleton className="h-72 rounded-2xl" />
@@ -123,35 +146,48 @@ export function PracticeSession({ mode }: { mode: PracticeMode }) {
           <ErrorState message={error.message} onRetry={() => refetch()} />
         ) : items.length < minItems ? (
           <Card>
-            <EmptyState icon={Dumbbell} title="Bu o'yin uchun ma'lumot yetarli emas" description={EMPTY_HINT[mode]} action={back} />
+            <EmptyState icon={Dumbbell} title={t("notEnough")} description={t(`empty.${EMPTY_KEY[mode]}`)} action={back} />
           </Card>
         ) : finished ? (
-          <Card>
-            <EmptyState
-              icon={Trophy}
-              title={`Natija: ${correct} / ${answers.length}`}
-              description={
-                correct === answers.length
-                  ? "Ajoyib! Hammasi to'g'ri."
-                  : "Xato qilingan so'zlar takrorlash ro'yxatiga qo'shildi."
-              }
-              action={
-                <div className="flex gap-2">
-                  {back}
-                  <Button onClick={restart}>Yana o&apos;ynash</Button>
-                </div>
-              }
-            />
+          <Card className="flex animate-rise flex-col items-center gap-5 rounded-2xl px-6 py-10 text-center">
+            <ScoreRing correct={correct} total={answers.length} />
+            <div>
+              <h2 className="text-xl font-semibold">{t("result", { correct, total: answers.length })}</h2>
+              <p className="mt-1 text-sm text-muted">{correct === answers.length ? t("perfect") : t("mistakesAdded")}</p>
+            </div>
+            <div className="flex flex-wrap justify-center gap-2">
+              {back}
+              <Button onClick={restart}>
+                <RotateCcw /> {t("playAgain")}
+              </Button>
+            </div>
           </Card>
         ) : (
           <>
             {mode !== "match_pairs" && (
-              <div className="flex items-center gap-3 text-sm text-muted">
-                <Progress value={(index / total) * 100} label="Jarayon" />
-                <span className="shrink-0">
-                  {index + 1} / {total}
+              <div className="flex items-center gap-3">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                  <Icon className="size-4" />
                 </span>
-                <span className="shrink-0 text-primary">✓ {correct}</span>
+                <div className="flex flex-1 gap-1" role="progressbar" aria-label={tc("progress")} aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}>
+                  {Array.from({ length: total }).map((_, i) => (
+                    <span
+                      key={i}
+                      className={
+                        i < answers.length
+                          ? answers[i].correct
+                            ? "h-2 flex-1 rounded-full bg-primary transition-colors"
+                            : "h-2 flex-1 rounded-full bg-danger/60 transition-colors"
+                          : i === index
+                            ? "h-2 flex-1 rounded-full bg-primary/30"
+                            : "h-2 flex-1 rounded-full bg-subtle"
+                      }
+                    />
+                  ))}
+                </div>
+                <span className="flex shrink-0 items-center gap-1 rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold tabular-nums text-primary">
+                  <CheckCircle2 className="size-3.5" /> {correct}
+                </span>
               </div>
             )}
             {mode === "flashcards" && <FlashcardsGame items={items as Word[]} index={index} onAnswer={onAnswer} />}
@@ -161,9 +197,7 @@ export function PracticeSession({ mode }: { mode: PracticeMode }) {
               <ChoiceGame key={index} items={items as ReturnType<typeof buildChoiceQuestions>} index={index} onAnswer={onAnswer} />
             )}
             {mode === "gender" && <GenderGame key={index} items={items as Word[]} index={index} onAnswer={onAnswer} />}
-            {mode === "fill_blank" && (
-              <WrittenExerciseGame key={index} items={items as Exercise[]} index={index} onAnswer={onAnswer} />
-            )}
+            {mode === "fill_blank" && <WrittenExerciseGame key={index} items={items as Exercise[]} index={index} onAnswer={onAnswer} />}
             {mode === "exception_recall" && <ExceptionRecallGame items={items as GrammarExceptionItem[]} index={index} onAnswer={onAnswer} />}
             {mode === "match_pairs" && (
               <MatchGame

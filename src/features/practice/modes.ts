@@ -1,13 +1,28 @@
 import { Brain, Copy, Layers, ListChecks, Puzzle, Repeat, Type, Users, type LucideIcon } from "lucide-react";
 import type { PracticeMode } from "@/types/practice";
 
-export const MODE_INFO: Record<PracticeMode, { title: string; description: string; icon: LucideIcon }> = {
-  flashcards: { title: "Kartochkalar", description: "Ruscha so'zni ko'ring, tarjimasini eslang", icon: Layers },
-  translation: { title: "Tarjima o'yini", description: "O'zbekcha so'zning ruschasini yozing", icon: Type },
-  multiple_choice: { title: "Test", description: "To'rt variantdan to'g'risini tanlang", icon: ListChecks },
-  match_pairs: { title: "Juftlarni topish", description: "Ruscha so'zlarni tarjimasi bilan bog'lang", icon: Puzzle },
-  fill_blank: { title: "Bo'sh joyni to'ldirish", description: "Gapdagi tushib qolgan so'zni yozing", icon: Copy },
-  gender: { title: "Rod o'yini", description: "он, она yoki оно — qaysi biri?", icon: Users },
-  exception_recall: { title: "Istisnolarni eslash", description: "Istisnolarni eslang va o'zingizni tekshiring", icon: Brain },
-  reverse_cards: { title: "Teskari kartochkalar", description: "O'zbekcha so'zni ko'ring, ruschasini eslang", icon: Repeat },
+/** Har bir o'yin uchun ikonka va bo'sh holat izohi. Nomlar tarjima fayllarida: practice.modes.<mode>. */
+export const MODE_ICON: Record<PracticeMode, LucideIcon> = {
+  flashcards: Layers,
+  reverse_cards: Repeat,
+  translation: Type,
+  multiple_choice: ListChecks,
+  match_pairs: Puzzle,
+  fill_blank: Copy,
+  gender: Users,
+  exception_recall: Brain,
 };
+
+export const EMPTY_KEY: Record<PracticeMode, "words" | "choice" | "match" | "fill" | "gender" | "exceptions"> = {
+  flashcards: "words",
+  reverse_cards: "words",
+  translation: "words",
+  multiple_choice: "choice",
+  match_pairs: "match",
+  fill_blank: "fill",
+  gender: "gender",
+  exception_recall: "exceptions",
+};
+
+export const WORD_GAMES: PracticeMode[] = ["flashcards", "reverse_cards", "multiple_choice", "match_pairs", "translation", "fill_blank", "gender"];
+export const EXCEPTION_GAMES: PracticeMode[] = ["exception_recall"];

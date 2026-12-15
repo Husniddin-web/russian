@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, CheckCircle2, Languages } from "lucide-react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -12,7 +12,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState, ErrorState } from "@/components/ui/state";
 import { toast } from "@/components/ui/toast";
 import { apiFetch } from "@/lib/api-client";
-import { REVIEW_GRADE_LABELS, type ReviewGrade } from "@/lib/srs";
+import { Link } from "@/i18n/navigation";
+import type { ReviewGrade } from "@/lib/srs";
 import { cn } from "@/lib/utils";
 import type { Word } from "@/types/content";
 import { learningApi } from "../learn/hooks";
@@ -26,6 +27,9 @@ const GRADES: { grade: ReviewGrade; className: string }[] = [
 ];
 
 export function ReviewSession() {
+  const t = useTranslations("review");
+  const tc = useTranslations("common");
+  const tg = useTranslations("labels.grade");
   const queryClient = useQueryClient();
   const { data, isPending, isError, error, refetch } = useQuery({
     queryKey: ["review-queue"],
@@ -44,7 +48,7 @@ export function ReviewSession() {
 
   const back = (
     <Link href="/vocabulary" className={buttonVariants({ variant: "secondary" })}>
-      <ArrowLeft /> Lug&apos;atga qaytish
+      <ArrowLeft /> {t("backToVocab")}
     </Link>
   );
 
@@ -68,13 +72,13 @@ export function ReviewSession() {
 
   return (
     <>
-      <PageHeader title="So'zlarni takrorlash" description="Kartochkani oching va qanchalik eslaganingizni belgilang." actions={back} />
+      <PageHeader title={t("title")} description={t("subtitle")} actions={back} />
       {words.length === 0 ? (
         <Card>
           <EmptyState
             icon={Languages}
-            title="Hozircha takrorlash uchun so'z yo'q"
-            description="Barcha so'zlar o'z vaqtida takrorlangan yoki lug'at hali bo'sh."
+            title={t("nothing")}
+            description={t("nothingHint")}
             action={back}
           />
         </Card>
@@ -82,8 +86,8 @@ export function ReviewSession() {
         <Card className="mx-auto max-w-xl">
           <EmptyState
             icon={CheckCircle2}
-            title="Takrorlash yakunlandi!"
-            description={`${stats.known} ta so'zni bildingiz, ${stats.again} tasini yana takrorlaysiz.`}
+            title={t("done")}
+            description={t("doneHint", { known: stats.known, again: stats.again })}
             action={
               <div className="flex gap-2">
                 {back}
@@ -94,7 +98,7 @@ export function ReviewSession() {
                     refetch();
                   }}
                 >
-                  Yana takrorlash
+                  {t("again")}
                 </Button>
               </div>
             }
@@ -103,23 +107,23 @@ export function ReviewSession() {
       ) : (
         <div className="mx-auto flex max-w-xl flex-col gap-5">
           <div className="flex items-center gap-3 text-sm text-muted">
-            <Progress value={(index / words.length) * 100} label="Takrorlash jarayoni" />
+            <Progress value={(index / words.length) * 100} label={tc("progress")} />
             <span className="shrink-0">
               {index + 1} / {words.length}
             </span>
           </div>
           <Flashcard word={words[index]} flipped={flipped} onFlip={() => setFlipped((f) => !f)} />
           {flipped ? (
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="grid animate-rise grid-cols-2 gap-2 sm:grid-cols-4">
               {GRADES.map(({ grade, className }) => (
                 <Button key={grade} variant="secondary" className={cn("h-auto min-h-11 whitespace-normal py-2", className)} onClick={() => answer(grade)}>
-                  {REVIEW_GRADE_LABELS[grade]}
+                  {tg(grade)}
                 </Button>
               ))}
             </div>
           ) : (
             <Button size="lg" onClick={() => setFlipped(true)}>
-              Tarjimani ko&apos;rsatish
+              {t("show")}
             </Button>
           )}
         </div>

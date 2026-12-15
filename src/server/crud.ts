@@ -2,7 +2,7 @@ import "server-only";
 import { isValidObjectId, Types } from "mongoose";
 import { ApiError } from "@/lib/api";
 import { connectDB } from "@/lib/db";
-import { GrammarException, UserProgress, Word, WordProgress } from "@/models";
+import { GrammarException, Lesson, UserProgress, Word, WordProgress } from "@/models";
 import { DEFAULT_STATUS, personalize, statusCondition } from "./personal";
 import type { Paginated } from "@/types/api";
 import type { ResourceConfig } from "./registry";
@@ -110,6 +110,16 @@ export async function listResource(
       addIdCondition(query, favorite === "true" ? { $in: favIds } : { $nin: favIds });
     }
   }
+  // Dars bo'yicha filtr: ?lesson=<id> yoki ?lesson=none (hech bir darsga kirmaganlar).
+  const lessonParam = params.get("lesson");
+  if (lessonParam && (config.key === "grammar" || config.key === "exceptions")) {
+    const field = config.key === "grammar" ? "grammarTopics" : "exceptions";
+    if (lessonParam === "none") {
+      addIdCondition(query, { $nin: await Lesson.distinct(field) });
+    } else if (isValidObjectId(lessonParam)) {
+      addIdCondition(query, { $in: await Lesson.distinct(field, { _id: lessonParam }) });
+    }
+  }
   if (userId && status && config.key === "grammar") {
     addIdCondition(query, await statusCondition(userId, "grammar", status, DEFAULT_STATUS.grammar));
   }
@@ -131,6 +141,7 @@ export async function listResource(
 
   let items = (docs as Record<string, unknown>[]).map(toPlain);
   if (config.key === "words") items = await attachWordProgress(items, userId);
+  if (config.key === "grammar" || config.key === "exceptions") items = await attachLessons(config.key, items);
   items = await personalize(config.key, items, userId);
 
   return { items, total, page, pageSize, totalPages: Math.max(1, Math.ceil(total / pageSize)) };
@@ -153,8 +164,34 @@ export async function getResource(config: ResourceConfig, idOrSlug: string, raw 
   if (raw) return item;
   if (config.key === "words") [item] = await attachWordProgress([item], userId);
   if (config.key === "grammar") item = await mergeGrammarLinks(item);
+  if (config.key === "grammar" || config.key === "exceptions") [item] = await attachLessons(config.key, [item]);
   [item] = await personalize(config.key, [item], userId);
   return item;
+}
+
+const LEVEL_RANK: Record<string, number> = { A0: 0, A1: 1, A2: 2, B1: 3, B2: 4 };
+
+/**
+ * Grammatika mavzusi va istisno qaysi darsga tegishli ekanini qo'shadi (`lesson`).
+ * Bog'lanish darsning o'zida saqlanadi (Lesson.grammarTopics / Lesson.exceptions);
+ * bir nechta darsda bo'lsa, eng birinchisi olinadi.
+ */
+async function attachLessons(key: "grammar" | "exceptions", items: Record<string, unknown>[]) {
+  if (!items.length) return items;
+  const field = key === "grammar" ? "grammarTopics" : "exceptions";
+  const ids = items.map((i) => i.id as string);
+  const lessons = (await Lesson.find({ [field]: { $in: ids } })
+    .select(`title slug level order ${field}`)
+    .lean()) as unknown as { _id: Types.ObjectId; title: string; slug: string; level: string; order: number; [k: string]: unknown }[];
+  lessons.sort((a, b) => (LEVEL_RANK[a.level] ?? 9) - (LEVEL_RANK[b.level] ?? 9) || a.order - b.order);
+  const owner = new Map<string, { id: string; title: string; slug: string; level: string; order: number }>();
+  for (const l of lessons) {
+    for (const ref of (l[field] as Types.ObjectId[]) ?? []) {
+      const id = String(ref);
+      if (!owner.has(id)) owner.set(id, { id: String(l._id), title: l.title, slug: l.slug, level: l.level, order: l.order });
+    }
+  }
+  return items.map((i) => ({ ...i, lesson: owner.get(i.id as string) ?? null }));
 }
 
 /** Grammatikaga o'z tomonidan bog'langan so'z va istisnolarni ham qo'shadi. */

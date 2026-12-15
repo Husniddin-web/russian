@@ -26,9 +26,9 @@ export function StarterPackButton() {
   });
   return (
     <>
-      <Button variant="secondary" onClick={() => setOpen(true)} disabled={run.isPending}>
+      <Button variant="secondary" onClick={() => setOpen(true)} disabled={run.isPending} title="Boshlang'ich to'plam (A0–A1)">
         {run.isPending ? <Loader2 className="animate-spin" /> : <PackagePlus />}
-        Boshlang&apos;ich to&apos;plam
+        To&apos;plam
       </Button>
       <ConfirmDialog
         open={open}

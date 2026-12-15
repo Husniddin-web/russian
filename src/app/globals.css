@@ -51,3 +51,61 @@
     outline-offset: 2px;
   }
 }
+
+/* ---------- Animatsiyalar: aylanadigan kartochka va javob effektlari ---------- */
+@layer components {
+  .flip-scene {
+    display: grid;
+    perspective: 1400px;
+  }
+  .flip-inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  .flip-scene[data-flipped="true"] .flip-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@theme inline {
+  --animate-pop: pop 0.35s ease-out;
+  --animate-shake: shake 0.4s ease-in-out;
+  --animate-rise: rise 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transition-duration: 0.01ms;
+  }
+  .animate-pop,
+  .animate-shake,
+  .animate-rise {
+    animation: none;
+  }
+}

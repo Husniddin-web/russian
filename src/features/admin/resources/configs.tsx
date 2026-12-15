@@ -22,6 +22,8 @@ const levelOptions = options(LEVEL_LABELS);
 
 const name = (obj: unknown, field = "name") => (obj && typeof obj === "object" ? String((obj as Record<string, unknown>)[field] ?? "") : "");
 const muted = (text: string) => <span className="text-muted">{text || "—"}</span>;
+const lessonFilter = { param: "lesson", label: "Dars", source: { resource: "lessons", labelField: "title" } } as const;
+const lessonCol = { label: "Dars", render: (i: Record<string, unknown>) => muted(name(i.lesson, "title")), className: "hidden md:table-cell" };
 
 export const ADMIN_RESOURCES: Record<ContentKey, AdminResourceConfig> = {
   words: {
@@ -78,7 +80,7 @@ export const ADMIN_RESOURCES: Record<ContentKey, AdminResourceConfig> = {
     key: "grammar",
     title: "Grammatika",
     singular: "mavzu",
-    description: "Grammatika mavzulari, qoidalar, misollar va jadvallar.",
+    description: "Qoidalar. Qaysi darsga tegishli ekani Darslar bo'limida belgilanadi.",
     importType: "grammar",
     slugFrom: "titleUz",
     defaults: { difficulty: "easy", order: 0, category: null, rules: [], examples: [], tables: [], links: [], relatedWords: [], relatedExceptions: [], relatedLessons: [] },
@@ -116,16 +118,16 @@ export const ADMIN_RESOURCES: Record<ContentKey, AdminResourceConfig> = {
     columns: [
       { label: "Sarlavha", render: (i) => <span className="font-medium text-heading">{String(i.titleUz)}</span> },
       { label: "Ruscha", render: (i) => <span lang="ru">{String(i.titleRu || "—")}</span>, className: "hidden md:table-cell" },
-      { label: "Kategoriya", render: (i) => muted(name(i.category)), className: "hidden lg:table-cell" },
+      lessonCol,
       { label: "Qiyinlik", render: (i) => <Badge>{DIFFICULTY_LABELS[i.difficulty as Difficulty]}</Badge>, className: "hidden sm:table-cell" },
     ],
-    filters: [{ param: "category", label: "Kategoriya", source: categoryRef("grammar") }, difficultyFilter],
+    filters: [lessonFilter, { param: "category", label: "Kategoriya", source: categoryRef("grammar") }, difficultyFilter],
   },
   exceptions: {
     key: "exceptions",
     title: "Istisnolar",
     singular: "istisno",
-    description: "Grammatik istisnolar va ularni yodlash maslahatlari.",
+    description: "Istisnolar. Qaysi darsga tegishli ekani Darslar bo'limida belgilanadi.",
     importType: "exceptions",
     defaults: { difficulty: "medium", category: null, grammarTopic: null, examples: [], relatedExceptions: [] },
     sections: [
@@ -144,9 +146,10 @@ export const ADMIN_RESOURCES: Record<ContentKey, AdminResourceConfig> = {
     ],
     columns: [
       { label: "Sarlavha", render: (i) => <span className="font-medium text-heading">{String(i.title)}</span> },
-      { label: "Kategoriya", render: (i) => muted(name(i.category)), className: "hidden md:table-cell" },
+      lessonCol,
+      { label: "Kategoriya", render: (i) => muted(name(i.category)), className: "hidden lg:table-cell" },
     ],
-    filters: [{ param: "category", label: "Kategoriya", source: categoryRef("exception") }, difficultyFilter],
+    filters: [lessonFilter, { param: "category", label: "Kategoriya", source: categoryRef("exception") }, difficultyFilter],
   },
   lessons: {
     key: "lessons",

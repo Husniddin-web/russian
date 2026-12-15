@@ -1,9 +1,13 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
-import { DIFFICULTY_LABELS, GENDER_LABELS, type Difficulty, type Gender } from "@/lib/constants";
+import { GENDER_LABELS, type Difficulty, type Gender } from "@/lib/constants";
 
 export function DifficultyBadge({ value }: { value?: Difficulty | null }) {
+  const t = useTranslations("labels.difficulty");
   if (!value) return null;
-  return <Badge variant="outline">{DIFFICULTY_LABELS[value]}</Badge>;
+  return <Badge variant="outline">{t(value)}</Badge>;
 }
 
 export function GenderBadge({ value }: { value?: Gender | null }) {
