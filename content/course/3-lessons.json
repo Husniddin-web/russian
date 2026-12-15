@@ -1,0 +1,497 @@
+{
+  "type": "lessons",
+  "version": 1,
+  "items": [
+    {
+      "title": "Salomlashish va tanishuv",
+      "slug": "salomlashish-va-tanishuv",
+      "level": "A0",
+      "order": 1,
+      "description": "Salom berish, o'zini tanishtirish va kishilik olmoshlari (я, ты, вы...).",
+      "objectives": [
+        "Salomlashish va xayrlashish",
+        "O'zini tanishtirish: Меня зовут...",
+        "я, ты, он, она, мы, вы, они",
+        "ты va вы farqi"
+      ],
+      "content": "— Здравствуйте! Меня зовут Али. А как вас зовут?\n— Здравствуйте! Меня зовут Анна.\n— Очень приятно!\n— Мне тоже. Вы студент?\n— Нет, я учитель. А вы?\n— Я студент.\n\nEsda tuting: rus tilida hozirgi zamonda «bo'lmoq» fe'li aytilmaydi. «Men talabaman» — «Я студент».\nNotanish odamga вы deb murojaat qiling. Do'stga — ты.",
+      "grammar": [
+        "kishilik-olmoshlari"
+      ],
+      "words": [
+        "друг",
+        "учитель",
+        "студент",
+        "человек",
+        "имя",
+        "вопрос",
+        "ответ",
+        "говорить",
+        "знать",
+        "понимать"
+      ],
+      "examples": [
+        {
+          "ru": "Привет! Как дела?",
+          "uz": "Salom! Ishlar qalay?"
+        },
+        {
+          "ru": "Спасибо, хорошо. А у тебя?",
+          "uz": "Rahmat, yaxshi. O'zingdachi?"
+        },
+        {
+          "ru": "Как тебя зовут? — Меня зовут Мадина.",
+          "uz": "Isming nima? — Ismim Madina."
+        },
+        {
+          "ru": "До свидания!",
+          "uz": "Xayr!"
+        }
+      ],
+      "exceptions": [
+        "Здравствуйте — birinchi «в» o'qilmaydi",
+        "Что — [што] deb o'qiladi",
+        "Его — [ево] deb o'qiladi"
+      ]
+    },
+    {
+      "title": "Bu nima? Otlar va rod",
+      "slug": "bu-nima-otlar-va-rod",
+      "level": "A0",
+      "order": 2,
+      "description": "Что это? / Кто это? savollari, narsalarni nomlash va otning rodini aniqlash.",
+      "objectives": [
+        "Что это? — Это ... javobini tuzish",
+        "Otning rodini oxiriga qarab aniqlash",
+        "он / она / оно bilan narsaga ishora qilish"
+      ],
+      "content": "Что это? — Bu nima? (narsa)\nКто это? — Bu kim? (odam, hayvon)\n\nЭто стол. Это книга. Это окно.\nЭто мама. Это кошка.\n\nRus tilida har bir otning rodi bor:\n• undosh bilan tugasa — он: дом, стол, телефон\n• -а / -я bilan tugasa — она: книга, ручка, кошка\n• -о / -е bilan tugasa — оно: окно, яблоко, море\n\nIkkinchi gapda otni olmosh bilan almashtiramiz: Это книга. Она новая.",
+      "grammar": [
+        "otlarning-rodi"
+      ],
+      "words": [
+        "дом",
+        "стол",
+        "стул",
+        "окно",
+        "дверь",
+        "книга",
+        "ручка",
+        "телефон",
+        "яблоко",
+        "кошка",
+        "собака",
+        "море",
+        "день",
+        "ночь"
+      ],
+      "examples": [
+        {
+          "ru": "Что это? — Это окно.",
+          "uz": "Bu nima? — Bu deraza."
+        },
+        {
+          "ru": "Кто это? — Это собака.",
+          "uz": "Bu kim? — Bu it."
+        },
+        {
+          "ru": "Где телефон? — Вот он.",
+          "uz": "Telefon qayerda? — Mana u."
+        }
+      ],
+      "exceptions": [
+        "папа, дедушка, мужчина — erkak rodi",
+        "день — он, ночь — она",
+        "кофе — он rodida",
+        "имя, время — оно rodida"
+      ]
+    },
+    {
+      "title": "Mening oilam",
+      "slug": "mening-oilam",
+      "level": "A0",
+      "order": 3,
+      "description": "Oila a'zolari va egalik olmoshlari: мой, моя, моё, мои.",
+      "objectives": [
+        "Oila a'zolarini aytish",
+        "мой / моя / моё / мои — rodga qarab",
+        "Чей? Чья? savollari",
+        "его, её, их"
+      ],
+      "content": "Это моя семья. Это мой папа. Его зовут Анвар. Он врач.\nЭто моя мама. Её зовут Нигора. Она учитель.\nЭто мой брат и моя сестра. Мы живём в Ташкенте.\n\nEgalik olmoshi otning rodiga moslashadi: мой брат (он), моя сестра (она), моё окно (оно), мои друзья (ko'plik).",
+      "grammar": [
+        "egalik-olmoshlari"
+      ],
+      "words": [
+        "мама",
+        "папа",
+        "брат",
+        "сестра",
+        "семья",
+        "ребёнок",
+        "машина",
+        "сумка",
+        "компьютер"
+      ],
+      "examples": [
+        {
+          "ru": "Это ваша семья? — Да, это моя семья.",
+          "uz": "Bu sizning oilangizmi? — Ha, bu mening oilam."
+        },
+        {
+          "ru": "Чья это машина? — Это его машина.",
+          "uz": "Bu kimning mashinasi? — Bu uning mashinasi."
+        },
+        {
+          "ru": "Наш ребёнок спит.",
+          "uz": "Bizning bolamiz uxlayapti."
+        }
+      ],
+      "exceptions": [
+        "его, её, их — o'zgarmaydi",
+        "брат → братья, сестра → сёстры"
+      ]
+    },
+    {
+      "title": "Ko'plik: shahar va do'kon",
+      "slug": "koplik-shahar-va-dokon",
+      "level": "A0",
+      "order": 4,
+      "description": "Otlarning ko'plik shakli: -ы, -и, -а, -я va «7 harf qoidasi».",
+      "objectives": [
+        "Ko'plik qo'shimchalarini qo'llash",
+        "г, к, х, ж, ш, щ, ч dan keyin -и",
+        "Ko'pligi boshqacha so'zlar: люди, дети"
+      ],
+      "content": "Это мой город. Здесь большие улицы, новые дома и магазины.\nВ магазине фрукты и овощи. Автобусы идут в центр.\n\nKo'plik:\n• стол → столы\n• книга → книги (к dan keyin -и)\n• окно → окна\n• море → моря\n\nKo'plikdagi olmosh — они: Это магазины. Они большие.",
+      "grammar": [
+        "otlarning-koplik-shakli"
+      ],
+      "words": [
+        "магазин",
+        "автобус",
+        "улица",
+        "город",
+        "школа",
+        "слово",
+        "деньги",
+        "фрукт",
+        "овощ",
+        "сок",
+        "неделя",
+        "месяц"
+      ],
+      "examples": [
+        {
+          "ru": "Здесь новые магазины.",
+          "uz": "Bu yerda yangi do'konlar."
+        },
+        {
+          "ru": "Фрукты и овощи свежие.",
+          "uz": "Meva va sabzavotlar yangi."
+        },
+        {
+          "ru": "В неделе семь дней.",
+          "uz": "Haftada yetti kun bor."
+        }
+      ],
+      "exceptions": [
+        "человек → люди, ребёнок → дети",
+        "дом → дома, город → города",
+        "деньги — faqat ko'plikda",
+        "метро, такси, кафе, кино — o'zgarmaydi"
+      ]
+    },
+    {
+      "title": "Qanday? Sifatlar",
+      "slug": "qanday-sifatlar",
+      "level": "A0",
+      "order": 5,
+      "description": "Narsalarni tasvirlash: sifat otning rodi va soniga moslashadi.",
+      "objectives": [
+        "Какой? Какая? Какое? Какие? savollari",
+        "Sifat qo'shimchalari: -ый, -ая, -ое, -ые",
+        "Qarama-qarshi sifatlar: новый — старый"
+      ],
+      "content": "Какой это дом? — Это большой новый дом.\nКакая это машина? — Это красивая синяя машина.\nКакое это окно? — Это маленькое окно.\nКакие это книги? — Это интересные книги.\n\nSifat otga moslashadi:\nновый дом — новая книга — новое окно — новые книги",
+      "grammar": [
+        "sifatlarning-moslashuvi"
+      ],
+      "words": [
+        "новый",
+        "старый",
+        "большой",
+        "маленький",
+        "хороший",
+        "плохой",
+        "красивый",
+        "молодой",
+        "синий",
+        "интересный",
+        "высокий",
+        "дорогой",
+        "дешёвый",
+        "последний"
+      ],
+      "examples": [
+        {
+          "ru": "Мой телефон новый, а компьютер старый.",
+          "uz": "Telefonim yangi, kompyuterim esa eski."
+        },
+        {
+          "ru": "Это дорогая сумка?",
+          "uz": "Bu qimmat sumkami?"
+        },
+        {
+          "ru": "Сегодня хороший день.",
+          "uz": "Bugun yaxshi kun."
+        }
+      ],
+      "exceptions": [
+        "хороший, русский — -ы emas, -и",
+        "большой, молодой — urg'uli -ой",
+        "синий, последний — yumshoq sifatlar"
+      ]
+    },
+    {
+      "title": "Nima qilyapsan? Fe'llar (I tuslanish)",
+      "slug": "hozirgi-zamon-fellari",
+      "level": "A1",
+      "order": 1,
+      "description": "Kundalik ishlar: -ать fe'llari hozirgi zamonda (читаю, читаешь...).",
+      "objectives": [
+        "I tuslanish qo'shimchalari",
+        "Inkor: не + fe'l",
+        "Kundalik ishlar haqida gapirish"
+      ],
+      "content": "— Что ты делаешь?\n— Я читаю книгу. А ты?\n— Я слушаю музыку.\n\nУтром я работаю. Вечером я отдыхаю и гуляю.\nМы понимаем по-русски, но не всё.\n\nчитать: я читаю, ты читаешь, он читает, мы читаем, вы читаете, они читают",
+      "grammar": [
+        "fellarning-hozirgi-zamoni"
+      ],
+      "words": [
+        "читать",
+        "работать",
+        "делать",
+        "слушать",
+        "играть",
+        "жить",
+        "хотеть",
+        "отвечать",
+        "спрашивать",
+        "помогать",
+        "отдыхать",
+        "гулять"
+      ],
+      "examples": [
+        {
+          "ru": "Что вы делаете?",
+          "uz": "Nima qilyapsiz?"
+        },
+        {
+          "ru": "Я не знаю ответ.",
+          "uz": "Men javobni bilmayman."
+        },
+        {
+          "ru": "Где ты живёшь?",
+          "uz": "Qayerda yashaysan?"
+        }
+      ],
+      "exceptions": [
+        "жить → живу",
+        "хотеть — aralash tuslanish",
+        "давать, вставать — я даю, я встаю"
+      ]
+    },
+    {
+      "title": "Men gapiraman: II tuslanish",
+      "slug": "ikkinchi-tuslanish-fellari",
+      "level": "A1",
+      "order": 2,
+      "description": "-ить fe'llari: говорю, говоришь; «я» shaklidagi o'zgarishlar.",
+      "objectives": [
+        "II tuslanish qo'shimchalari (-ишь, -ит)",
+        "I va II tuslanishni ajratish",
+        "вижу, люблю kabi shakllar"
+      ],
+      "content": "Я говорю по-русски немного. Ты говоришь хорошо!\nВечером мы смотрим фильм. Мама готовит ужин.\nЯ люблю чай, а брат любит кофе.\n\nговорить: я говорю, ты говоришь, он говорит, мы говорим, вы говорите, они говорят",
+      "grammar": [
+        "ikkinchi-tuslanish"
+      ],
+      "words": [
+        "говорить",
+        "смотреть",
+        "учить",
+        "любить",
+        "видеть",
+        "слышать",
+        "сидеть",
+        "стоять",
+        "звонить",
+        "платить",
+        "готовить",
+        "спать"
+      ],
+      "examples": [
+        {
+          "ru": "Ты меня видишь?",
+          "uz": "Meni ko'ryapsanmi?"
+        },
+        {
+          "ru": "Я звоню другу.",
+          "uz": "Men do'stimga qo'ng'iroq qilyapman."
+        },
+        {
+          "ru": "Они учат русский язык.",
+          "uz": "Ular rus tilini o'rganyapti."
+        }
+      ],
+      "exceptions": [
+        "видеть → вижу, сидеть → сижу",
+        "любить → люблю, спать → сплю",
+        "смотреть, видеть, слышать — II tuslanish"
+      ]
+    },
+    {
+      "title": "Qayerda? Shahar va ish joyi",
+      "slug": "qayerda-shahar-va-ish",
+      "level": "A1",
+      "order": 3,
+      "description": "Где? savoli, в / на predloglari va -е qo'shimchasi.",
+      "objectives": [
+        "Где? savoliga javob berish",
+        "в va на farqi",
+        "Joy nomlarini -е bilan o'zgartirish"
+      ],
+      "content": "— Где ты работаешь?\n— Я работаю в офисе. А ты?\n— Я работаю в больнице. Я врач.\n\nМама на кухне. Папа на работе. Дети в комнате.\nАптека на улице Навои, а рынок в центре.",
+      "grammar": [
+        "predlojniy-kelishik"
+      ],
+      "words": [
+        "работа",
+        "офис",
+        "больница",
+        "аптека",
+        "рынок",
+        "кухня",
+        "комната",
+        "интернет",
+        "сайт",
+        "почта"
+      ],
+      "examples": [
+        {
+          "ru": "Где аптека? — Аптека в центре.",
+          "uz": "Dorixona qayerda? — Dorixona markazda."
+        },
+        {
+          "ru": "Информация на сайте.",
+          "uz": "Ma'lumot saytda."
+        },
+        {
+          "ru": "Мы сейчас на рынке.",
+          "uz": "Biz hozir bozordamiz."
+        }
+      ],
+      "exceptions": [
+        "на работе, на улице — «в» emas",
+        "в саду, в лесу, на мосту — -у bilan",
+        "дома — uyda (в доме emas)"
+      ]
+    },
+    {
+      "title": "Menda bor: ish va IT",
+      "slug": "menda-bor-ish-va-it",
+      "level": "A1",
+      "order": 4,
+      "description": "У меня есть / у меня нет — ishxonada va kundalik hayotda.",
+      "objectives": [
+        "у меня есть konstruksiyasi",
+        "у тебя, у него, у нас... shakllari",
+        "нет bilan inkor"
+      ],
+      "content": "— У тебя есть время?\n— Да, есть. А что?\n— У нас новый проект. У меня есть вопрос.\n\nУ меня есть ноутбук и телефон. У нашей команды интересная задача.\nУ меня нет пароля — помогите, пожалуйста!",
+      "grammar": [
+        "u-menya-est"
+      ],
+      "words": [
+        "время",
+        "задача",
+        "проект",
+        "команда",
+        "клиент",
+        "ноутбук",
+        "пароль",
+        "файл",
+        "приложение",
+        "программа",
+        "зарплата",
+        "встреча"
+      ],
+      "examples": [
+        {
+          "ru": "У вас есть вопросы?",
+          "uz": "Savollaringiz bormi?"
+        },
+        {
+          "ru": "У клиента новая задача.",
+          "uz": "Mijozning yangi vazifasi bor."
+        },
+        {
+          "ru": "Сегодня у нас встреча.",
+          "uz": "Bugun bizda uchrashuv bor."
+        }
+      ],
+      "exceptions": [
+        "у него, у неё, у них — «н» qo'shiladi",
+        "нет + qaratqich kelishik"
+      ]
+    },
+    {
+      "title": "Qayerga? Harakat fe'llari",
+      "slug": "qayerga-harakat-fellari",
+      "level": "A1",
+      "order": 5,
+      "description": "идти va ехать, Куда? savoli va kundalik yo'l.",
+      "objectives": [
+        "идти va ехать farqi",
+        "Куда? — в школу, на работу",
+        "Kundalik tartibni aytib berish"
+      ],
+      "content": "Утром я встаю в семь. Я еду на работу на автобусе.\nВечером я иду домой. Дорога недлинная.\n\n— Куда ты идёшь?\n— Я иду в магазин. А ты?\n— А я еду домой.\n\nГде? — на работе, в магазине, дома\nКуда? — на работу, в магазин, домой",
+      "grammar": [
+        "harakat-fellari"
+      ],
+      "words": [
+        "идти",
+        "ехать",
+        "приходить",
+        "уходить",
+        "возвращаться",
+        "ждать",
+        "дорога",
+        "вставать",
+        "встречать",
+        "автобус"
+      ],
+      "examples": [
+        {
+          "ru": "Куда вы едете? — Мы едем в Самарканд.",
+          "uz": "Qayerga ketyapsiz? — Samarqandga ketyapmiz."
+        },
+        {
+          "ru": "Я жду автобус.",
+          "uz": "Men avtobus kutyapman."
+        },
+        {
+          "ru": "Папа возвращается домой вечером.",
+          "uz": "Dadam uyga kechqurun qaytadi."
+        }
+      ],
+      "exceptions": [
+        "идти → иду, ехать → еду",
+        "ходить → хожу, ездить → езжу",
+        "домой — uyga (в дом emas)"
+      ]
+    }
+  ]
+}

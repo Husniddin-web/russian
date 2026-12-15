@@ -150,7 +150,7 @@ export function GrammarDetail({ slug }: { slug: string }) {
         <DetailSection title={t("exceptions")}>
           <div className="flex flex-col gap-2">
             {topic.relatedExceptions.map((e) => (
-              <Link key={e.id} href={`/exceptions?open=${e.id}`}>
+              <Link key={e.id} href={`/exceptions/${e.id}`}>
                 <Card className="flex items-center justify-between px-4 py-3 hover:border-border-strong">
                   <span className="font-medium text-heading">{e.title}</span>
                   <Badge>{te(e.status)}</Badge>

@@ -237,6 +237,12 @@ M = {
         "tip": ("Eslab qolish uchun", "Как запомнить"),
         "statusAria": ("Yodlash holati", "Статус заучивания"),
         "lessonFilter": ("Dars", "Урок"),
+        "notFound": ("Istisno topilmadi", "Исключение не найдено"),
+        "examples": ("Misollar", "Примеры"),
+        "status": ("Holatingiz", "Ваш статус"),
+        "sameLesson": ("Shu darsdagi boshqa istisnolar", "Другие исключения этого урока"),
+        "fromLesson": ("{lesson} darsidan", "Из урока «{lesson}»"),
+        "open": ("Ochish", "Открыть"),
     },
     "memorize": {
         "title": ("Istisnolarni yodlash", "Заучивание исключений"),

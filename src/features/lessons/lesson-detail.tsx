@@ -153,7 +153,7 @@ export function LessonDetail({ slug }: { slug: string }) {
         <Step n={step()} title={t("stepExceptions")} hint={t("stepExceptionsHint")}>
           <div className="grid gap-2 sm:grid-cols-2">
             {lesson.exceptions.map((e) => (
-              <Link key={e.id} href={`/exceptions?open=${e.id}`} className="group">
+              <Link key={e.id} href={`/exceptions/${e.id}`} className="group">
                 <Card className="flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition-colors group-hover:border-primary/40">
                   <span className="font-medium text-heading">{e.title}</span>
                   <span className="flex shrink-0 items-center gap-1 text-xs text-muted">

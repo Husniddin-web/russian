@@ -228,7 +228,13 @@
     "why": "Nega istisno?",
     "tip": "Eslab qolish uchun",
     "statusAria": "Yodlash holati",
-    "lessonFilter": "Dars"
+    "lessonFilter": "Dars",
+    "notFound": "Istisno topilmadi",
+    "examples": "Misollar",
+    "status": "Holatingiz",
+    "sameLesson": "Shu darsdagi boshqa istisnolar",
+    "fromLesson": "{lesson} darsidan",
+    "open": "Ochish"
   },
   "memorize": {
     "title": "Istisnolarni yodlash",

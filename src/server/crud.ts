@@ -128,6 +128,23 @@ export async function listResource(
   }
 
   const sort = config.sorts[params.get("sort") ?? ""] ?? config.sorts[config.defaultSort];
+  if (params.get("sort") === "lesson" && (config.key === "grammar" || config.key === "exceptions")) {
+    // Darslar tartibida: 1-dars istisnolari, keyin 2-dars... darsga kirmaganlar oxirida.
+    const rank = await lessonRank(config.key);
+    const all = (await config.model.find(query).sort(sort).select("_id").lean()) as unknown as { _id: Types.ObjectId }[];
+    const orderedIds = all
+      .map((d, i) => ({ id: String(d._id), i }))
+      .sort((a, b) => (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity) || a.i - b.i)
+      .map((d) => d.id);
+    const pageIds = orderedIds.slice((page - 1) * pageSize, page * pageSize);
+    const found = (await config.model.find({ _id: { $in: pageIds } }).populate(config.listPopulate ?? []).lean()) as Record<string, unknown>[];
+    const byId = new Map(found.map((d) => [String(d._id), d]));
+    let items = pageIds.map((id) => byId.get(id)).filter(Boolean).map((d) => toPlain(d as Record<string, unknown>));
+    items = await attachLessons(config.key, items);
+    items = await personalize(config.key, items, userId);
+    const total = orderedIds.length;
+    return { items, total, page, pageSize, totalPages: Math.max(1, Math.ceil(total / pageSize)) };
+  }
   const [docs, total] = await Promise.all([
     config.model
       .find(query)
@@ -192,6 +209,21 @@ async function attachLessons(key: "grammar" | "exceptions", items: Record<string
     }
   }
   return items.map((i) => ({ ...i, lesson: owner.get(i.id as string) ?? null }));
+}
+
+/** Har bir grammatika/istisno uchun darslar tartibidagi o'rni (dars tartibi, keyin darsdagi o'rni). */
+async function lessonRank(key: "grammar" | "exceptions") {
+  const field = key === "grammar" ? "grammarTopics" : "exceptions";
+  const lessons = (await Lesson.find().select(`level order ${field}`).lean()) as unknown as {
+    level: string;
+    order: number;
+    [k: string]: unknown;
+  }[];
+  lessons.sort((a, b) => (LEVEL_RANK[a.level] ?? 9) - (LEVEL_RANK[b.level] ?? 9) || a.order - b.order);
+  const rank = new Map<string, number>();
+  let n = 0;
+  for (const l of lessons) for (const ref of (l[field] as Types.ObjectId[]) ?? []) if (!rank.has(String(ref))) rank.set(String(ref), n++);
+  return rank;
 }
 
 /** Grammatikaga o'z tomonidan bog'langan so'z va istisnolarni ham qo'shadi. */
