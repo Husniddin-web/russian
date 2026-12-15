@@ -18,19 +18,10 @@ import { ExceptionStatusControl } from "./status-control";
 export function ExceptionDetail({ id }: { id: string }) {
   const t = useTranslations("exceptions");
   const tc = useTranslations("common");
-  const {
-    data: item,
-    isPending,
-    isError,
-    error,
-    refetch,
-  } = useContentItem<GrammarExceptionItem>("exceptions", id);
+  const { data: item, isPending, isError, error, refetch } = useContentItem<GrammarExceptionItem>("exceptions", id);
 
   const back = (
-    <Link
-      href="/exceptions"
-      className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-heading"
-    >
+    <Link href="/exceptions" className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-heading">
       <ArrowLeft className="size-4" /> {t("backAll")}
     </Link>
   );
@@ -43,10 +34,7 @@ export function ExceptionDetail({ id }: { id: string }) {
       </div>
     );
   if (isError) {
-    if (
-      error instanceof ClientApiError &&
-      (error.status === 404 || error.status === 400)
-    )
+    if (error instanceof ClientApiError && (error.status === 404 || error.status === 400))
       return (
         <div className="mx-auto max-w-3xl">
           {back}
@@ -58,10 +46,7 @@ export function ExceptionDetail({ id }: { id: string }) {
     return <ErrorState message={error.message} onRetry={() => refetch()} />;
   }
 
-  const related = (item.relatedExceptions ?? []).filter(
-    (r): r is { id: string; title: string } =>
-      typeof r === "object" && r !== null,
-  );
+  const related = (item.relatedExceptions ?? []).filter((r): r is { id: string; title: string } => typeof r === "object" && r !== null);
 
   return (
     <article className="mx-auto flex max-w-3xl flex-col gap-8">
@@ -79,9 +64,7 @@ export function ExceptionDetail({ id }: { id: string }) {
           {item.category && <span>{item.category.name}</span>}
           <DifficultyBadge value={item.difficulty} />
         </div>
-        <h1 className="mt-2 text-2xl font-semibold sm:text-3xl">
-          {item.title}
-        </h1>
+        <h1 className="mt-2 text-2xl font-semibold sm:text-3xl">{item.title}</h1>
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <span className="text-sm text-muted">{t("statusLabel")}</span>
           <ExceptionStatusControl id={item.id} value={item.status} />
@@ -96,9 +79,7 @@ export function ExceptionDetail({ id }: { id: string }) {
 
       {item.explanation && (
         <DetailSection title={t("why")}>
-          <p className="whitespace-pre-line text-[15px] leading-relaxed">
-            {item.explanation}
-          </p>
+          <p className="whitespace-pre-line text-[15px] leading-relaxed">{item.explanation}</p>
         </DetailSection>
       )}
 
@@ -117,9 +98,7 @@ export function ExceptionDetail({ id }: { id: string }) {
           <Card className="flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition-colors group-hover:border-primary/40">
             <span>
               <span className="text-xs text-muted">{tc("rule")}</span>
-              <span className="block font-medium text-heading">
-                {item.grammarTopic.titleUz}
-              </span>
+              <span className="block font-medium text-heading">{item.grammarTopic.titleUz}</span>
             </span>
             <span className="text-primary">→</span>
           </Card>
@@ -130,11 +109,7 @@ export function ExceptionDetail({ id }: { id: string }) {
         <DetailSection title={t("related")}>
           <div className="flex flex-wrap gap-2">
             {related.map((r) => (
-              <Link
-                key={r.id}
-                href={`/exceptions/${r.id}`}
-                className={buttonVariants({ variant: "secondary", size: "sm" })}
-              >
+              <Link key={r.id} href={`/exceptions/${r.id}`} className={buttonVariants({ variant: "secondary", size: "sm" })}>
                 {r.title}
               </Link>
             ))}

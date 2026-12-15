@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  Brain,
-  ChevronRight,
-  FileWarning,
-  GraduationCap,
-  Search,
-} from "lucide-react";
+import { Brain, ChevronRight, FileWarning, GraduationCap, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -39,37 +33,21 @@ const STATUS_DOT: Record<GrammarExceptionItem["status"], string> = {
   memorized: "bg-primary",
 };
 
-function ExceptionCard({
-  item,
-  lessonNumber,
-}: {
-  item: GrammarExceptionItem;
-  lessonNumber?: number;
-}) {
+function ExceptionCard({ item, lessonNumber }: { item: GrammarExceptionItem; lessonNumber?: number }) {
   const tc = useTranslations("common");
   const te = useTranslations("labels.exceptionStatus");
   return (
     <Link href={`/exceptions/${item.id}`} className="group block h-full">
       <Card className="flex h-full flex-col gap-3 rounded-2xl p-4 transition-colors group-hover:border-primary/40 sm:p-5">
         <div className="flex items-start gap-3">
-          <span
-            className={cn(
-              "mt-2 size-2.5 shrink-0 rounded-full",
-              STATUS_DOT[item.status],
-            )}
-            title={te(item.status)}
-          />
+          <span className={cn("mt-2 size-2.5 shrink-0 rounded-full", STATUS_DOT[item.status])} title={te(item.status)} />
           <div className="min-w-0 flex-1">
-            <h3 className="font-semibold leading-snug text-heading">
-              {item.title}
-            </h3>
+            <h3 className="font-semibold leading-snug text-heading">{item.title}</h3>
             <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
               {item.lesson && (
                 <span className="inline-flex items-center gap-1 font-medium text-primary">
                   <GraduationCap className="size-3.5" />
-                  {lessonNumber
-                    ? tc("lessonN", { n: lessonNumber })
-                    : item.lesson.title}
+                  {lessonNumber ? tc("lessonN", { n: lessonNumber }) : item.lesson.title}
                 </span>
               )}
               <span>{te(item.status)}</span>
@@ -80,11 +58,7 @@ function ExceptionCard({
         {item.examples.length > 0 && (
           <div className="flex flex-wrap gap-1.5 pl-5">
             {item.examples.slice(0, 3).map((e, i) => (
-              <span
-                key={i}
-                lang="ru"
-                className="rounded-md bg-subtle px-2 py-0.5 text-sm text-heading"
-              >
+              <span key={i} lang="ru" className="rounded-md bg-subtle px-2 py-0.5 text-sm text-heading">
                 {e.ru}
               </span>
             ))}
@@ -151,12 +125,7 @@ export function ExceptionsView() {
             className="pl-9"
           />
         </div>
-        <Select
-          value={lesson}
-          onChange={(e) => (setLesson(e.target.value), setPage(1))}
-          aria-label={t("lessonFilter")}
-          className="sm:w-60"
-        >
+        <Select value={lesson} onChange={(e) => (setLesson(e.target.value), setPage(1))} aria-label={t("lessonFilter")} className="sm:w-60">
           <option value="">{t("allLessons")}</option>
           {lessons.data?.items.map((l, i) => (
             <option key={l.id} value={l.id}>
@@ -165,12 +134,7 @@ export function ExceptionsView() {
           ))}
           <option value="none">{t("noLesson")}</option>
         </Select>
-        <Select
-          value={status}
-          onChange={(e) => (setStatus(e.target.value), setPage(1))}
-          aria-label={t("statusAria")}
-          className="sm:w-44"
-        >
+        <Select value={status} onChange={(e) => (setStatus(e.target.value), setPage(1))} aria-label={t("statusAria")} className="sm:w-44">
           <option value="">{t("anyStatus")}</option>
           {EXCEPTION_STATUSES.map((s) => (
             <option key={s} value={s}>
@@ -187,10 +151,7 @@ export function ExceptionsView() {
           ))}
         </div>
       ) : list.isError ? (
-        <ErrorState
-          message={list.error.message}
-          onRetry={() => list.refetch()}
-        />
+        <ErrorState message={list.error.message} onRetry={() => list.refetch()} />
       ) : list.data.items.length === 0 ? (
         <Card>
           <EmptyState
@@ -203,20 +164,11 @@ export function ExceptionsView() {
         <>
           <div className="grid gap-3 lg:grid-cols-2">
             {list.data.items.map((item) => (
-              <ExceptionCard
-                key={item.id}
-                item={item}
-                lessonNumber={lessonNumber(item.lesson?.id)}
-              />
+              <ExceptionCard key={item.id} item={item} lessonNumber={lessonNumber(item.lesson?.id)} />
             ))}
           </div>
           <div className="mt-4">
-            <Pagination
-              page={list.data.page}
-              totalPages={list.data.totalPages}
-              total={list.data.total}
-              onChange={setPage}
-            />
+            <Pagination page={list.data.page} totalPages={list.data.totalPages} total={list.data.total} onChange={setPage} />
           </div>
         </>
       )}
