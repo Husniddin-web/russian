@@ -2,11 +2,13 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { LogOut } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
 import { useTransition } from "react";
 import { apiFetch } from "@/lib/api-client";
 
 export function UserMenu({ name, username }: { name: string; username: string }) {
+  const t = useTranslations("auth");
   const router = useRouter();
   const queryClient = useQueryClient();
   const [pending, startTransition] = useTransition();
@@ -23,8 +25,8 @@ export function UserMenu({ name, username }: { name: string; username: string })
       <button
         type="button"
         disabled={pending}
-        aria-label="Chiqish"
-        title="Chiqish"
+        aria-label={t("logout")}
+        title={t("logout")}
         onClick={() =>
           startTransition(async () => {
             await apiFetch("/api/auth/logout?who=user", { method: "POST" }).catch(() => null);

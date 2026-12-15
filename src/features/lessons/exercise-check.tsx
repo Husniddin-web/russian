@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckCircle2, XCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,12 +14,13 @@ export function normalizeAnswer(value: string) {
 
 /** Bitta mashqni tekshirish (dars sahifasida). */
 export function ExerciseCheck({ exercise, index }: { exercise: Exercise; index: number }) {
+  const t = useTranslations("common");
   const [value, setValue] = useState("");
   const [result, setResult] = useState<boolean | null>(null);
   const check = (answer: string) => setResult(normalizeAnswer(answer) === normalizeAnswer(exercise.answer));
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4">
+    <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:p-5">
       <p lang="ru" className="text-[15px] text-heading">
         <span className="mr-2 text-muted">{index + 1}.</span>
         {exercise.question}
@@ -53,17 +55,17 @@ export function ExerciseCheck({ exercise, index }: { exercise: Exercise; index: 
             if (value.trim()) check(value);
           }}
         >
-          <Input lang="ru" value={value} onChange={(e) => (setValue(e.target.value), setResult(null))} placeholder="Javobingiz..." />
+          <Input lang="ru" value={value} onChange={(e) => (setValue(e.target.value), setResult(null))} placeholder={t("yourAnswer")} />
           <Button type="submit" variant="secondary">
-            Tekshirish
+            {t("check")}
           </Button>
         </form>
       )}
       {result !== null && (
-        <div className={cn("flex items-start gap-2 text-sm", result ? "text-success" : "text-danger")}>
+        <div className={cn("flex animate-rise items-start gap-2 text-sm", result ? "text-success" : "text-danger")}>
           {result ? <CheckCircle2 className="size-4 shrink-0" /> : <XCircle className="size-4 shrink-0" />}
           <div>
-            <p>{result ? "To'g'ri!" : <>Noto&apos;g&apos;ri. To&apos;g&apos;ri javob: <span lang="ru" className="font-medium">{exercise.answer}</span></>}</p>
+            <p>{result ? t("correct") : `${t("wrong")} ${t("correctAnswer", { answer: exercise.answer })}`}</p>
             {exercise.explanation && <p className="text-muted">{exercise.explanation}</p>}
           </div>
         </div>

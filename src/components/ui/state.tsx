@@ -1,4 +1,7 @@
+"use client";
+
 import { AlertCircle, type LucideIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 
@@ -48,9 +51,13 @@ export function ErrorState({
       <p className="flex-1 text-heading">{message}</p>
       {onRetry && (
         <Button variant="secondary" size="sm" onClick={onRetry}>
-          Qayta urinish
+          <RetryLabel />
         </Button>
       )}
     </div>
   );
+}
+
+function RetryLabel() {
+  return useTranslations("common")("retry");
 }

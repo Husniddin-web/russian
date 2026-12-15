@@ -1,0 +1,546 @@
+{
+  "type": "exceptions",
+  "version": 1,
+  "items": [
+    {
+      "title": "Здравствуйте — birinchi «в» o'qilmaydi",
+      "grammar": "kishilik-olmoshlari",
+      "category": "Talaffuz",
+      "examples": [
+        {
+          "ru": "Здравствуйте!",
+          "uz": "Assalomu alaykum!"
+        },
+        {
+          "ru": "Здравствуй, друг!",
+          "uz": "Salom, do'stim!"
+        }
+      ],
+      "explanation": "Yozilishi: здравствуйте, o'qilishi: [здра́ствуйте]. Birinchi «в» talaffuz qilinmaydi. Bu rus tilida o'qilmaydigan undoshlarning eng ko'p uchraydigan misoli.",
+      "memoryTip": "«Zdra-stvuyte» — uch bo'g'in, o'rtadagi «v» uxlab yotibdi.",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Что — [што] deb o'qiladi",
+      "grammar": "kishilik-olmoshlari",
+      "category": "Talaffuz",
+      "examples": [
+        {
+          "ru": "Что это?",
+          "uz": "Bu nima?"
+        },
+        {
+          "ru": "Что ты делаешь?",
+          "uz": "Nima qilyapsan?"
+        }
+      ],
+      "explanation": "что so'zida «ч» harfi [ш] deb o'qiladi: [што]. Xuddi shunday: чтобы [штобы]. Boshqa so'zlarda ч odatdagidek o'qiladi: чай, читать.",
+      "memoryTip": "Faqat что va чтобы — «shto».",
+      "difficulty": "easy"
+    },
+    {
+      "title": "Его — [ево] deb o'qiladi",
+      "grammar": "kishilik-olmoshlari",
+      "category": "Talaffuz",
+      "examples": [
+        {
+          "ru": "Как его зовут?",
+          "uz": "Uning ismi nima?"
+        },
+        {
+          "ru": "Я его знаю.",
+          "uz": "Men uni taniyman."
+        }
+      ],
+      "explanation": "-ого / -его bilan tugagan so'zlarda «г» [в] deb o'qiladi: его [ево], сегодня [севодня], ничего [ничево].",
+      "memoryTip": "Oxiridagi -его / -ого da «g» doim «v» bo'ladi: segodnya → «sevodnya».",
+      "difficulty": "easy"
+    },
+    {
+      "title": "папа, дедушка, мужчина — erkak rodi",
+      "grammar": "otlarning-rodi",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Мой папа дома.",
+          "uz": "Mening dadam uyda."
+        },
+        {
+          "ru": "Мой дедушка старый.",
+          "uz": "Mening bobom keksa."
+        }
+      ],
+      "explanation": "Bu so'zlar -а bilan tugaydi, lekin erkak kishini bildirgani uchun он rodida. Sifat va olmosh ham erkak rodida bo'ladi: мой папа, добрый дедушка.",
+      "memoryTip": "Erkak kishi doim он: папа, дедушка, дядя, мужчина.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "день — он, ночь — она",
+      "grammar": "otlarning-rodi",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Хороший день!",
+          "uz": "Xayrli kun!"
+        },
+        {
+          "ru": "Спокойной ночи!",
+          "uz": "Xayrli tun!"
+        }
+      ],
+      "explanation": "-ь bilan tugagan so'zlar ikki xil rodda bo'lishi mumkin. Qoida yo'q — rodni so'z bilan birga yodlash kerak. он: день, словарь, учитель. она: ночь, дверь, тетрадь.",
+      "memoryTip": "Yumshoq belgi (ь) ko'rsangiz — lug'atdan rodini tekshiring.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "кофе — он rodida",
+      "grammar": "otlarning-rodi",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Чёрный кофе горячий.",
+          "uz": "Qora qahva issiq."
+        },
+        {
+          "ru": "Мой кофе холодный.",
+          "uz": "Mening qahvam sovuq."
+        }
+      ],
+      "explanation": "кофе -е bilan tugasa ham оно emas, он rodida: чёрный кофе. Bu so'z o'zgarmaydi (kelishiklarda ham, ko'plikda ham).",
+      "memoryTip": "Qahva — kuchli ichimlik, shuning uchun он.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "имя, время — оно rodida",
+      "grammar": "otlarning-rodi",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Красивое имя!",
+          "uz": "Chiroyli ism!"
+        },
+        {
+          "ru": "Сейчас хорошее время.",
+          "uz": "Hozir yaxshi vaqt."
+        }
+      ],
+      "explanation": "-мя bilan tugagan so'zlar -я bilan tugasa ham она emas, оно rodida. Bunday so'zlar kam: имя, время, племя.",
+      "memoryTip": "-МЯ = оно. «Ism» va «vaqt» — o'rta rod.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "его, её, их — o'zgarmaydi",
+      "grammar": "egalik-olmoshlari",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Это его машина.",
+          "uz": "Bu uning mashinasi."
+        },
+        {
+          "ru": "Это их дети.",
+          "uz": "Bular ularning bolalari."
+        }
+      ],
+      "explanation": "мой, твой, наш, ваш otning rodiga moslashadi (мой брат — моя сестра). Lekin 3-shaxs egalik olmoshlari его, её, их hech qachon o'zgarmaydi: его брат, его сестра, его книги.",
+      "memoryTip": "Uchinchi shaxs — «tosh»: его, её, их qotib qolgan.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "брат → братья, сестра → сёстры",
+      "grammar": "egalik-olmoshlari",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "У меня два брата.",
+          "uz": "Mening ikkita akam bor."
+        },
+        {
+          "ru": "Мои братья и сёстры дома.",
+          "uz": "Aka-ukalarim va opa-singillarim uyda."
+        }
+      ],
+      "explanation": "Oila so'zlarining ko'pligi odatdagi qoidaga bo'ysunmaydi: брат → братья, сестра → сёстры (urg'u ko'chadi va е → ё), друг → друзья.",
+      "memoryTip": "Yaqin odamlar «-ья» bilan: братья, друзья.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "человек → люди, ребёнок → дети",
+      "grammar": "otlarning-koplik-shakli",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Это хорошие люди.",
+          "uz": "Bular yaxshi odamlar."
+        },
+        {
+          "ru": "Дети играют.",
+          "uz": "Bolalar o'ynayapti."
+        }
+      ],
+      "explanation": "Bu so'zlarning ko'plik shakli butunlay boshqa so'z. человеки yoki ребёнки deyilmaydi.",
+      "memoryTip": "Bitta odam — человек, ko'p odam — люди. Bitta bola — ребёнок, ko'p bola — дети.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "дом → дома, город → города",
+      "grammar": "otlarning-koplik-shakli",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Здесь новые дома.",
+          "uz": "Bu yerda yangi uylar."
+        },
+        {
+          "ru": "Это большие города.",
+          "uz": "Bular katta shaharlar."
+        }
+      ],
+      "explanation": "Ba'zi он so'zlarining ko'pligi -ы emas, urg'uli -а bilan yasaladi: дом → дома́, город → города́, поезд → поезда́, учитель → учителя́.",
+      "memoryTip": "Urg'u oxiriga ko'chsa — «-а́»: дома́, города́.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "деньги — faqat ko'plikda",
+      "grammar": "otlarning-koplik-shakli",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Деньги в сумке.",
+          "uz": "Pul sumkada."
+        },
+        {
+          "ru": "У меня нет денег.",
+          "uz": "Mening pulim yo'q."
+        }
+      ],
+      "explanation": "деньги (pul) faqat ko'plik shaklida ishlatiladi. Shuning uchun sifat va fe'l ham ko'plikda: Деньги лежат на столе. Xuddi shunday: часы (soat), очки (ko'zoynak).",
+      "memoryTip": "Pul doim «ko'p» — деньги.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "метро, такси, кафе, кино — o'zgarmaydi",
+      "grammar": "otlarning-koplik-shakli",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "В городе много кафе.",
+          "uz": "Shaharda kafelar ko'p."
+        },
+        {
+          "ru": "Я еду на такси.",
+          "uz": "Men taksida ketyapman."
+        }
+      ],
+      "explanation": "Chet tilidan kirgan, -о, -е, -и bilan tugagan so'zlar o'zgarmaydi: ko'plik ham, kelishiklar ham bir xil. Ularning rodi оно (кофе bundan mustasno).",
+      "memoryTip": "Chet so'zlar rus qo'shimchasini qabul qilmaydi.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "хороший, русский — -ы emas, -и",
+      "grammar": "sifatlarning-moslashuvi",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Хорошие новости!",
+          "uz": "Yaxshi yangiliklar!"
+        },
+        {
+          "ru": "Русские слова трудные?",
+          "uz": "Ruscha so'zlar qiyinmi?"
+        }
+      ],
+      "explanation": "г, к, х, ж, ш, щ, ч harflaridan keyin -ы yozilmaydi. Shuning uchun хороший → хорошие, русский → русские, маленький → маленькие.",
+      "memoryTip": "«7 harf qoidasi»: г к х ж ш щ ч + и.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "большой, молодой — urg'uli -ой",
+      "grammar": "sifatlarning-moslashuvi",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Это большой дом.",
+          "uz": "Bu katta uy."
+        },
+        {
+          "ru": "Он молодой врач.",
+          "uz": "U yosh shifokor."
+        }
+      ],
+      "explanation": "Urg'u oxirgi bo'g'inga tushsa, он shakli -ый emas, -ой bilan tugaydi: большой, молодой, простой, больной. Qolgan shakllar odatdagidek: большая, большое, большие.",
+      "memoryTip": "Urg'u oxirida — «-ой»: большо́й.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "синий, последний — yumshoq sifatlar",
+      "grammar": "sifatlarning-moslashuvi",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "У меня синяя сумка.",
+          "uz": "Mening sumkam ko'k."
+        },
+        {
+          "ru": "Это последний урок.",
+          "uz": "Bu oxirgi dars."
+        }
+      ],
+      "explanation": "Ba'zi sifatlar -ний bilan tugaydi va barcha shakllarda yumshoq qoladi: синий → синяя, синее, синие (синая emas).",
+      "memoryTip": "-ний ko'rsangiz: -яя, -ее, -ие.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "жить → живу",
+      "grammar": "fellarning-hozirgi-zamoni",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Я живу в Ташкенте.",
+          "uz": "Men Toshkentda yashayman."
+        },
+        {
+          "ru": "Где вы живёте?",
+          "uz": "Qayerda yashaysiz?"
+        }
+      ],
+      "explanation": "жить fe'lida o'zakka «в» qo'shiladi: я живу, ты живёшь, он живёт, мы живём, вы живёте, они живут.",
+      "memoryTip": "«Jiv-» — tirik: живу, живёшь.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "хотеть — aralash tuslanish",
+      "grammar": "fellarning-hozirgi-zamoni",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Я хочу чай.",
+          "uz": "Men choy xohlayman."
+        },
+        {
+          "ru": "Мы хотим отдыхать.",
+          "uz": "Biz dam olishni xohlaymiz."
+        }
+      ],
+      "explanation": "хотеть birlikda I tuslanish kabi (хочу, хочешь, хочет), ko'plikda esa II tuslanish kabi (хотим, хотите, хотят) tuslanadi. Birlikda т → ч almashadi.",
+      "memoryTip": "Birlikda «хоч-», ko'plikda «хот-».",
+      "difficulty": "medium"
+    },
+    {
+      "title": "давать, вставать — я даю, я встаю",
+      "grammar": "fellarning-hozirgi-zamoni",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Я даю тебе книгу.",
+          "uz": "Men senga kitob beryapman."
+        },
+        {
+          "ru": "Я встаю в семь.",
+          "uz": "Men yettida turaman."
+        }
+      ],
+      "explanation": "-авать bilan tugagan fe'llarda hozirgi zamonda «ва» tushib qoladi: давать → даю, даёшь; вставать → встаю, встаёшь; продавать → продаю.",
+      "memoryTip": "-ВА- hozirgi zamonda yo'qoladi.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "видеть → вижу, сидеть → сижу",
+      "grammar": "ikkinchi-tuslanish",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Я вижу машину.",
+          "uz": "Men mashinani ko'ryapman."
+        },
+        {
+          "ru": "Я сижу дома.",
+          "uz": "Men uyda o'tiribman."
+        }
+      ],
+      "explanation": "II tuslanishda faqat «я» shaklida д → ж almashadi: видеть → вижу (lekin видишь, видит), сидеть → сижу. Xuddi shunday т → ч: платить → плачу.",
+      "memoryTip": "Faqat «я» o'zgaradi: д→ж, т→ч.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "любить → люблю, спать → сплю",
+      "grammar": "ikkinchi-tuslanish",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Я люблю чай.",
+          "uz": "Men choyni yaxshi ko'raman."
+        },
+        {
+          "ru": "Ребёнок спит, я тоже сплю.",
+          "uz": "Bola uxlayapti, men ham uxlayapman."
+        }
+      ],
+      "explanation": "б, п, в, м, ф dan keyin «я» shaklida «л» qo'shiladi: любить → люблю, спать → сплю, готовить → готовлю. Qolgan shakllarda л yo'q: любишь, спит.",
+      "memoryTip": "Lablar (б, п, в, м) + «л»: люблю, сплю.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "смотреть, видеть, слышать — II tuslanish",
+      "grammar": "ikkinchi-tuslanish",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Ты смотришь фильм?",
+          "uz": "Film ko'ryapsanmi?"
+        },
+        {
+          "ru": "Я тебя слышу.",
+          "uz": "Men seni eshityapman."
+        }
+      ],
+      "explanation": "Bu fe'llar -еть / -ать bilan tugasa ham II tuslanishga kiradi: смотришь, видишь, слышишь (-ешь emas).",
+      "memoryTip": "Ko'rish va eshitish fe'llari — II guruh.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "на работе, на улице — «в» emas",
+      "grammar": "predlojniy-kelishik",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Папа на работе.",
+          "uz": "Dadam ishda."
+        },
+        {
+          "ru": "Дети на улице.",
+          "uz": "Bolalar ko'chada."
+        }
+      ],
+      "explanation": "Ba'zi joylar bilan doim на ishlatiladi, garchi mantiqan «ichida» bo'lsa ham: на работе, на рынке, на кухне, на почте, на уроке. Bularni ibora sifatida yodlang.",
+      "memoryTip": "Ish, ko'cha, bozor, oshxona, pochta — на.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "в саду, в лесу, на мосту — -у bilan",
+      "grammar": "predlojniy-kelishik",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Дети гуляют в саду.",
+          "uz": "Bolalar bog'da sayr qilyapti."
+        },
+        {
+          "ru": "Мы в лесу.",
+          "uz": "Biz o'rmondamiz."
+        }
+      ],
+      "explanation": "Ba'zi qisqa он so'zlari «qayerda?» savolida -е emas, urg'uli -у oladi: сад → в саду, лес → в лесу, мост → на мосту, пол → на полу.",
+      "memoryTip": "Bog', o'rmon, ko'prik, pol — «-у́».",
+      "difficulty": "medium"
+    },
+    {
+      "title": "дома — uyda (в доме emas)",
+      "grammar": "predlojniy-kelishik",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Я сейчас дома.",
+          "uz": "Men hozir uydaman."
+        },
+        {
+          "ru": "Мама дома?",
+          "uz": "Onang uydami?"
+        }
+      ],
+      "explanation": "«Uyda» degani ko'pincha дома (alohida so'z) bilan aytiladi. в доме — «bino ichida» ma'nosida: В доме пять этажей.",
+      "memoryTip": "O'z uyingiz — дома.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "у него, у неё, у них — «н» qo'shiladi",
+      "grammar": "u-menya-est",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "У него есть машина.",
+          "uz": "Uning mashinasi bor."
+        },
+        {
+          "ru": "У них большой дом.",
+          "uz": "Ularning uyi katta."
+        }
+      ],
+      "explanation": "Predlogdan keyin он, она, они olmoshlariga «н» qo'shiladi: у него (у его emas), у неё, у них.",
+      "memoryTip": "Predlog + он/она/они = «н» ulanadi.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "нет + qaratqich kelishik",
+      "grammar": "u-menya-est",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "У меня нет времени.",
+          "uz": "Mening vaqtim yo'q."
+        },
+        {
+          "ru": "У нас нет машины.",
+          "uz": "Bizning mashinamiz yo'q."
+        }
+      ],
+      "explanation": "«Yo'q» deganda narsa shakli o'zgaradi: время → нет времени, машина → нет машины, брат → нет брата. Hozircha eng kerakli iboralarni tayyor holda yodlang.",
+      "memoryTip": "нет — so'z oxiri o'zgaradi: -а / -ы / -и.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "идти → иду, ехать → еду",
+      "grammar": "harakat-fellari",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Я иду домой.",
+          "uz": "Men uyga ketyapman."
+        },
+        {
+          "ru": "Мы едем на работу.",
+          "uz": "Biz ishga ketyapmiz."
+        }
+      ],
+      "explanation": "Bu fe'llarning hozirgi zamon o'zagi infinitivdan farq qiladi: идти → ид- (иду, идёшь), ехать → ед- (еду, едешь).",
+      "memoryTip": "ИДти — ИДу, ЕХать — ЕДу.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "ходить → хожу, ездить → езжу",
+      "grammar": "harakat-fellari",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Я хожу в школу.",
+          "uz": "Men maktabga qatnayman."
+        },
+        {
+          "ru": "Я езжу на работу на метро.",
+          "uz": "Men ishga metroda qatnayman."
+        }
+      ],
+      "explanation": "«я» shaklida undosh almashadi: д → ж (ходить → хожу), зд → зж (ездить → езжу). Qolgan shakllar odatdagidek: ходишь, ездишь.",
+      "memoryTip": "Muntazam borish fe'llarida «я» — ж bilan.",
+      "difficulty": "medium"
+    },
+    {
+      "title": "домой — uyga (в дом emas)",
+      "grammar": "harakat-fellari",
+      "category": "Istisnolar",
+      "examples": [
+        {
+          "ru": "Я иду домой.",
+          "uz": "Men uyga ketyapman."
+        },
+        {
+          "ru": "Когда ты едешь домой?",
+          "uz": "Qachon uyga ketasan?"
+        }
+      ],
+      "explanation": "«Uyga» degani alohida so'z — домой. «Uyda» — дома. в дом faqat «binoning ichiga» ma'nosida.",
+      "memoryTip": "Где? — дома. Куда? — домой.",
+      "difficulty": "medium"
+    }
+  ]
+}

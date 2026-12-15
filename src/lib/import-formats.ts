@@ -17,8 +17,8 @@ export const IMPORT_TYPE_LABELS: Record<ImportType, string> = {
 export const DUPLICATE_MODES = ["skip", "update", "all"] as const;
 export type DuplicateMode = (typeof DUPLICATE_MODES)[number];
 export const DUPLICATE_MODE_LABELS: Record<DuplicateMode, string> = {
-  skip: "Dublikatlarni o'tkazib yuborish",
-  update: "Mavjudlarini yangilash",
+  skip: "O'tkazib yuborish",
+  update: "Yangilash",
   all: "Hammasini qo'shish",
 };
 

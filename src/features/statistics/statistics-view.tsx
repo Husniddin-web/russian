@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, Brain, CheckCircle2, Flame, GraduationCap, Languages, RotateCcw, Target } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { BarChart } from "@/components/learn/bar-chart";
 import { PageHeader } from "@/components/layout/page-header";
@@ -12,8 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/ui/state";
 import { apiFetch } from "@/lib/api-client";
 import type { StatisticsData } from "@/types/api";
-import { PRACTICE_MODES, type PracticeMode } from "@/types/practice";
-import { MODE_INFO } from "../practice/modes";
+import { PRACTICE_MODES } from "@/types/practice";
 
 function Tile({ icon: Icon, label, value, total }: { icon: React.ComponentType<{ className?: string }>; label: string; value: number | string; total?: number }) {
   return (
@@ -34,13 +34,15 @@ function Tile({ icon: Icon, label, value, total }: { icon: React.ComponentType<{
 }
 
 export function StatisticsView() {
+  const tt = useTranslations("statistics");
+  const tm = useTranslations("practice.modes");
   const [range, setRange] = useState<"daily" | "weekly" | "monthly">("daily");
   const { data, isPending, isError, error, refetch } = useQuery({
     queryKey: ["statistics"],
     queryFn: () => apiFetch<StatisticsData>("/api/statistics"),
   });
 
-  const header = <PageHeader title="Statistika" description="Barcha raqamlar haqiqiy faolligingizdan hisoblanadi." />;
+  const header = <PageHeader title={tt("title")} description={tt("subtitle")} />;
   if (isPending)
     return (
       <>
@@ -62,7 +64,7 @@ export function StatisticsView() {
 
   const t = data.totals;
   const series = data[range];
-  const rangeTitle = { daily: "So'nggi 30 kun", weekly: "So'nggi 12 hafta", monthly: "So'nggi 12 oy" }[range];
+  const rangeTitle = { daily: tt("last30"), weekly: tt("last12w"), monthly: tt("last12m") }[range];
   const modes = new Map(data.accuracyByMode.map((m) => [m.mode, m]));
 
   return (
@@ -70,46 +72,46 @@ export function StatisticsView() {
       {header}
       <div className="flex flex-col gap-6">
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <Tile icon={Languages} label="Jami so'zlar" value={t.totalWords} />
-          <Tile icon={CheckCircle2} label="O'rganilgan so'zlar" value={t.learnedWords} total={t.totalWords} />
-          <Tile icon={RotateCcw} label="Takrorlash kerak" value={t.wordsToReview} />
-          <Tile icon={Languages} label="O'rganilmagan so'zlar" value={t.unlearnedWords} />
-          <Tile icon={GraduationCap} label="Tugatilgan darslar" value={t.completedLessons} total={t.totalLessons} />
-          <Tile icon={BookOpen} label="Grammatika mavzulari" value={t.grammarCompleted} total={t.totalGrammar} />
-          <Tile icon={Brain} label="Yodlangan istisnolar" value={t.exceptionsMemorized} total={t.totalExceptions} />
-          <Tile icon={Flame} label="Ketma-ket kunlar" value={data.streak} />
+          <Tile icon={Languages} label={tt("totalWords")} value={t.totalWords} />
+          <Tile icon={CheckCircle2} label={tt("learnedWords")} value={t.learnedWords} total={t.totalWords} />
+          <Tile icon={RotateCcw} label={tt("toReview")} value={t.wordsToReview} />
+          <Tile icon={Languages} label={tt("unlearned")} value={t.unlearnedWords} />
+          <Tile icon={GraduationCap} label={tt("lessons")} value={t.completedLessons} total={t.totalLessons} />
+          <Tile icon={BookOpen} label={tt("grammar")} value={t.grammarCompleted} total={t.totalGrammar} />
+          <Tile icon={Brain} label={tt("exceptions")} value={t.exceptionsMemorized} total={t.totalExceptions} />
+          <Tile icon={Flame} label={tt("streak")} value={data.streak} />
         </div>
 
         <Card>
           <CardHeader className="flex-row flex-wrap items-start justify-between gap-3">
             <div>
-              <CardTitle>O&apos;qish faolligi</CardTitle>
-              <CardDescription>{rangeTitle} — bajarilgan harakatlar soni</CardDescription>
+              <CardTitle>{tt("activity")}</CardTitle>
+              <CardDescription>{tt("activityHint", { range: rangeTitle })}</CardDescription>
             </div>
             <Segmented
               size="sm"
-              ariaLabel="Davr"
+              ariaLabel={tt("period")}
               value={range}
               onChange={setRange}
               options={[
-                { value: "daily", label: "Kunlik" },
-                { value: "weekly", label: "Haftalik" },
-                { value: "monthly", label: "Oylik" },
+                { value: "daily", label: tt("daily") },
+                { value: "weekly", label: tt("weekly") },
+                { value: "monthly", label: tt("monthly") },
               ]}
             />
           </CardHeader>
           <CardContent className="pt-8">
-            <BarChart data={series} unit="ta" labelEvery={range === "daily" ? 5 : 2} />
+            <BarChart data={series} unit={tt("unit")} labelEvery={range === "daily" ? 5 : 2} />
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Target className="size-4 text-primary" /> O&apos;yinlardagi aniqlik
+              <Target className="size-4 text-primary" /> {tt("accuracy")}
             </CardTitle>
             <CardDescription>
-              {data.accuracy === null ? "Hali birorta o'yin o'ynalmagan." : `Umumiy aniqlik: ${data.accuracy}%`}
+              {data.accuracy === null ? tt("noGames") : tt("overallAccuracy", { value: data.accuracy })}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -118,8 +120,8 @@ export function StatisticsView() {
                 const m = modes.get(mode);
                 return (
                   <li key={mode} className="grid grid-cols-[minmax(0,10rem)_1fr_4rem] items-center gap-3 text-sm sm:grid-cols-[14rem_1fr_6rem]">
-                    <span className="truncate text-heading">{MODE_INFO[mode as PracticeMode].title}</span>
-                    <Progress value={m?.accuracy ?? 0} label={MODE_INFO[mode as PracticeMode].title} />
+                    <span className="truncate text-heading">{tm(mode)}</span>
+                    <Progress value={m?.accuracy ?? 0} label={tm(mode)} />
                     <span className="text-right text-muted">{m ? `${m.accuracy}% · ${m.sessions}×` : "—"}</span>
                   </li>
                 );

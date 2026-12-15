@@ -42,7 +42,7 @@ function FilterSelect({ filter, value, onChange }: { filter: FilterDefUI; value:
   const opts = "options" in filter ? filter.options : (data?.items ?? []).map((i) => ({ value: i.id, label: String(i[source!.labelField]) }));
   return (
     <Select value={value} onChange={(e) => onChange(e.target.value)} aria-label={filter.label} className="w-full sm:w-44">
-      <option value="">{filter.label}: barchasi</option>
+      <option value="">{filter.label}</option>
       {opts.map((o) => (
         <option key={o.value} value={o.value}>
           {o.label}
@@ -91,7 +91,7 @@ export function ResourceManager({ resource, extraActions }: { resource: ContentK
             {extraActions}
             {config.importType && (
               <Link href={`/admin/import?type=${config.importType}`} className={buttonVariants({ variant: "secondary" })}>
-                <FileJson /> JSON import
+                <FileJson /> Import
               </Link>
             )}
             <Button onClick={() => setEditing({ open: true, id: null })}>

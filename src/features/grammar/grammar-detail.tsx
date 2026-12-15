@@ -1,7 +1,7 @@
 "use client";
 
-import { ArrowLeft, BookOpen } from "lucide-react";
-import Link from "next/link";
+import { ArrowLeft, BookOpen, GraduationCap } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { DifficultyBadge, GenderBadge } from "@/components/learn/badges";
 import { DataTable, DetailSection, ExternalLinks, RichText } from "@/components/learn/detail-section";
 import { ExampleList } from "@/components/learn/examples";
@@ -12,18 +12,23 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Segmented } from "@/components/ui/segmented";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState, ErrorState } from "@/components/ui/state";
-import { EXCEPTION_STATUS_LABELS, type LearningStatus } from "@/lib/constants";
+import { Link } from "@/i18n/navigation";
+import type { LearningStatus } from "@/lib/constants";
 import { ClientApiError } from "@/lib/api-client";
 import type { GrammarTopic } from "@/types/content";
 import { learningApi, useContentItem, useLearningAction } from "../learn/hooks";
 
 export function GrammarDetail({ slug }: { slug: string }) {
+  const t = useTranslations("grammar");
+  const ts = useTranslations("labels.status");
+  const te = useTranslations("labels.exceptionStatus");
+  const tn = useTranslations("nav");
   const { data: topic, isPending, isError, error, refetch } = useContentItem<GrammarTopic>("grammar", slug);
-  const setStatus = useLearningAction((status: LearningStatus) => learningApi.grammarStatus(topic!.id, status), "Holat saqlandi");
+  const setStatus = useLearningAction((status: LearningStatus) => learningApi.grammarStatus(topic!.id, status));
 
   const back = (
     <Link href="/grammar" className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-heading">
-      <ArrowLeft className="size-4" /> Grammatika
+      <ArrowLeft className="size-4" /> {tn("grammar")}
     </Link>
   );
 
@@ -40,7 +45,7 @@ export function GrammarDetail({ slug }: { slug: string }) {
         <>
           {back}
           <Card>
-            <EmptyState icon={BookOpen} title="Mavzu topilmadi" />
+            <EmptyState icon={BookOpen} title={t("notFound")} />
           </Card>
         </>
       );
@@ -52,6 +57,14 @@ export function GrammarDetail({ slug }: { slug: string }) {
       <div>
         {back}
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
+          {topic.lesson && (
+            <Link
+              href={`/lessons/${topic.lesson.slug}`}
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-xs font-medium text-primary hover:underline"
+            >
+              <GraduationCap className="size-3.5" /> {t("partOf", { lesson: topic.lesson.title })}
+            </Link>
+          )}
           {topic.category && <span>{topic.category.name}</span>}
           <DifficultyBadge value={topic.difficulty} />
         </div>
@@ -63,28 +76,28 @@ export function GrammarDetail({ slug }: { slug: string }) {
         )}
         {topic.shortExplanation && <p className="mt-4 text-[17px] leading-relaxed">{topic.shortExplanation}</p>}
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <span className="text-sm text-muted">Holat:</span>
+          <span className="text-sm text-muted">{t("statusLabel")}</span>
           <Segmented
-            ariaLabel="O'rganish holati"
+            ariaLabel={t("statusFilter")}
             value={topic.status}
             onChange={(v) => setStatus.mutate(v)}
             options={[
-              { value: "new", label: "Yangi" },
-              { value: "learning", label: "O'rganilmoqda" },
-              { value: "learned", label: "O'rganildi" },
+              { value: "new", label: ts("new") },
+              { value: "learning", label: ts("learning") },
+              { value: "learned", label: t("learnedVerb") },
             ]}
           />
         </div>
       </div>
 
       {topic.explanation && (
-        <DetailSection title="Tushuntirish">
+        <DetailSection title={t("explanation")}>
           <RichText text={topic.explanation} />
         </DetailSection>
       )}
 
       {topic.rules.length > 0 && (
-        <DetailSection title="Qoidalar">
+        <DetailSection title={t("rules")}>
           <ol className="flex flex-col gap-2">
             {topic.rules.map((r, i) => (
               <li key={i} className="flex gap-3 rounded-xl border border-border bg-surface px-4 py-3">
@@ -97,13 +110,13 @@ export function GrammarDetail({ slug }: { slug: string }) {
       )}
 
       {topic.examples.length > 0 && (
-        <DetailSection title="Misollar">
+        <DetailSection title={t("examples")}>
           <ExampleList examples={topic.examples} />
         </DetailSection>
       )}
 
       {topic.tables.length > 0 && (
-        <DetailSection title="Jadvallar">
+        <DetailSection title={t("tables")}>
           <div className="flex flex-col gap-4">
             {topic.tables.map((t, i) => (
               <DataTable key={i} title={t.title} headers={t.headers} rows={t.rows} />
@@ -113,7 +126,7 @@ export function GrammarDetail({ slug }: { slug: string }) {
       )}
 
       {topic.relatedWords.length > 0 && (
-        <DetailSection title="Bog'liq so'zlar">
+        <DetailSection title={t("words")}>
           <Card>
             <ul className="divide-y divide-border">
               {topic.relatedWords.map((w) => (
@@ -134,13 +147,13 @@ export function GrammarDetail({ slug }: { slug: string }) {
       )}
 
       {topic.relatedExceptions.length > 0 && (
-        <DetailSection title="Bog'liq istisnolar">
+        <DetailSection title={t("exceptions")}>
           <div className="flex flex-col gap-2">
             {topic.relatedExceptions.map((e) => (
-              <Link key={e.id} href={`/exceptions?open=${e.id}`}>
+              <Link key={e.id} href={`/exceptions/${e.id}`}>
                 <Card className="flex items-center justify-between px-4 py-3 hover:border-border-strong">
                   <span className="font-medium text-heading">{e.title}</span>
-                  <Badge>{EXCEPTION_STATUS_LABELS[e.status]}</Badge>
+                  <Badge>{te(e.status)}</Badge>
                 </Card>
               </Link>
             ))}
@@ -149,7 +162,7 @@ export function GrammarDetail({ slug }: { slug: string }) {
       )}
 
       {topic.relatedLessons.length > 0 && (
-        <DetailSection title="Bog'liq darslar">
+        <DetailSection title={t("lessons")}>
           <div className="flex flex-wrap gap-2">
             {topic.relatedLessons.map((l) => (
               <Link key={l.id} href={`/lessons/${l.slug}`} className={buttonVariants({ variant: "secondary", size: "sm" })}>
@@ -161,7 +174,7 @@ export function GrammarDetail({ slug }: { slug: string }) {
       )}
 
       {topic.links.length > 0 && (
-        <DetailSection title="Foydali havolalar">
+        <DetailSection title={t("links")}>
           <CardContent className="p-0">
             <ExternalLinks links={topic.links} />
           </CardContent>

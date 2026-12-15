@@ -3,6 +3,7 @@ import type { Difficulty, ExceptionStatus, ExerciseType, Gender, LearningStatus,
 export type Ref<T = Record<string, never>> = ({ id: string } & T) | null;
 export type CategoryRef = Ref<{ name: string; nameRu?: string; slug: string }>;
 export type Example = { ru: string; uz: string };
+export type LessonRef = { id: string; title: string; slug: string; level: Level; order: number } | null;
 export type LinkItem = { title: string; url: string };
 export type TableItem = { title: string; headers: string[]; rows: string[][] };
 
@@ -52,6 +53,7 @@ export type GrammarTopic = {
   difficulty: Difficulty;
   status: LearningStatus;
   order: number;
+  lesson?: LessonRef;
 };
 
 export type GrammarExceptionItem = {
@@ -65,6 +67,7 @@ export type GrammarExceptionItem = {
   difficulty: Difficulty;
   relatedExceptions: { id: string; title: string }[] | string[];
   status: ExceptionStatus;
+  lesson?: LessonRef;
 };
 
 export type Exercise = {
