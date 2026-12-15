@@ -32,10 +32,15 @@ export function MemorizeSession() {
   const { data, isPending, isError, error, refetch } = useQuery({
     queryKey: ["memorize", scope],
     queryFn: () =>
-      apiFetch<Paginated<GrammarExceptionItem>>(`/api/content/exceptions${buildQuery({ pageSize: 50, status: scope === "all" ? "" : scope, sort: "az" })}`),
+      apiFetch<Paginated<GrammarExceptionItem>>(
+        `/api/content/exceptions${buildQuery({ pageSize: 50, status: scope === "all" ? "" : scope, sort: "az" })}`,
+      ),
     staleTime: Infinity,
   });
-  const mark = useLearningAction(({ id, status }: { id: string; status: ExceptionStatus }) => learningApi.exceptionStatus(id, status));
+  const mark = useLearningAction(
+    ({ id, status }: { id: string; status: ExceptionStatus }) =>
+      learningApi.exceptionStatus(id, status),
+  );
 
   const items = data?.items ?? [];
   const current = items[index];
@@ -46,14 +51,21 @@ export function MemorizeSession() {
   };
 
   const back = (
-    <Link href="/exceptions" className={buttonVariants({ variant: "secondary" })}>
+    <Link
+      href="/exceptions"
+      className={buttonVariants({ variant: "secondary" })}
+    >
       <ArrowLeft /> {tn("exceptions")}
     </Link>
   );
 
   return (
     <>
-      <PageHeader title={t("title")} description={t("subtitle")} actions={back} />
+      <PageHeader
+        title={t("title")}
+        description={t("subtitle")}
+        actions={back}
+      />
       <div className="mx-auto flex max-w-2xl flex-col gap-5">
         <Segmented
           ariaLabel={t("scope")}
@@ -97,7 +109,10 @@ export function MemorizeSession() {
         ) : (
           <>
             <div className="flex items-center gap-3 text-sm text-muted">
-              <Progress value={(index / items.length) * 100} label={tc("progress")} />
+              <Progress
+                value={(index / items.length) * 100}
+                label={tc("progress")}
+              />
               <span className="shrink-0 tabular-nums">
                 {index + 1} / {items.length}
               </span>
@@ -111,24 +126,38 @@ export function MemorizeSession() {
               className="min-h-80"
               front={
                 <div className="flex w-full flex-col items-center gap-4">
-                  {current.grammarTopic && <p className="text-xs font-medium uppercase tracking-wide text-muted">{current.grammarTopic.titleUz}</p>}
+                  {current.grammarTopic && (
+                    <p className="text-xs font-medium uppercase tracking-wide text-muted">
+                      {current.grammarTopic.titleUz}
+                    </p>
+                  )}
                   <h2 className="text-2xl font-semibold">{current.title}</h2>
                   <ul className="flex w-full max-w-md flex-col gap-2">
                     {current.examples.map((e, i) => (
-                      <li key={i} className="rounded-xl bg-subtle px-4 py-2 text-[15px]">
+                      <li
+                        key={i}
+                        className="rounded-xl bg-subtle px-4 py-2 text-[15px]"
+                      >
                         {e.uz || "—"}
                       </li>
                     ))}
                   </ul>
-                  {!current.examples.length && <p className="text-sm text-muted">{t("recall")}</p>}
+                  {!current.examples.length && (
+                    <p className="text-sm text-muted">{t("recall")}</p>
+                  )}
                 </div>
               }
               back={
                 <div className="flex w-full flex-col gap-4 text-left">
-                  <h2 className="text-center text-lg font-semibold">{current.title}</h2>
+                  <h2 className="text-center text-lg font-semibold">
+                    {current.title}
+                  </h2>
                   <ul className="flex flex-col gap-2">
                     {current.examples.map((e, i) => (
-                      <li key={i} className="rounded-xl border border-border px-4 py-2">
+                      <li
+                        key={i}
+                        className="rounded-xl border border-border px-4 py-2"
+                      >
                         <p lang="ru" className="font-medium text-heading">
                           {e.ru}
                         </p>
@@ -136,7 +165,11 @@ export function MemorizeSession() {
                       </li>
                     ))}
                   </ul>
-                  {current.explanation && <p className="whitespace-pre-line text-sm leading-relaxed">{current.explanation}</p>}
+                  {current.explanation && (
+                    <p className="whitespace-pre-line text-sm leading-relaxed">
+                      {current.explanation}
+                    </p>
+                  )}
                   {current.memoryTip && (
                     <div className="flex gap-3 rounded-xl bg-primary-soft p-3 text-sm text-heading">
                       <Lightbulb className="size-5 shrink-0 text-primary" />
@@ -146,9 +179,21 @@ export function MemorizeSession() {
                 </div>
               }
             />
-            <div className={revealed ? "grid animate-rise grid-cols-3 gap-2" : "invisible grid grid-cols-3 gap-2"} aria-hidden={!revealed}>
+            <div
+              className={
+                revealed
+                  ? "grid animate-rise grid-cols-3 gap-2"
+                  : "invisible grid grid-cols-3 gap-2"
+              }
+              aria-hidden={!revealed}
+            >
               {EXCEPTION_STATUSES.map((s) => (
-                <Button key={s} tabIndex={revealed ? 0 : -1} variant={s === "memorized" ? "primary" : "secondary"} onClick={() => next(s)}>
+                <Button
+                  key={s}
+                  tabIndex={revealed ? 0 : -1}
+                  variant={s === "memorized" ? "primary" : "secondary"}
+                  onClick={() => next(s)}
+                >
                   {te(s)}
                 </Button>
               ))}
